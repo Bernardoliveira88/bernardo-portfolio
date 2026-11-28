@@ -168,7 +168,7 @@
 
     /* Títulos grandes, condensados e em caixa alta */
     h1, h2, #section-projetos article h3, #modalTitle {
-      font-family: 'Anton', Impact, sans-serif;
+      font-family: 'Anton', Impact, sans-serif !important;
       font-weight: 400 !important;
       text-transform: uppercase;
       letter-spacing: .01em;
@@ -321,7 +321,7 @@
   <!-- ========================================== -->
   <!-- Cartão de título exibido na troca de abas -->
   <div id="titleCard" class="bars-soft" aria-hidden="true">
-    <span class="tc-small" id="tcSmall">SESSÃO 01</span>
+    <span class="tc-small" id="tcSmall">SESSÃO 00</span>
     <span class="tc-big" id="tcBig">INÍCIO</span>
     <span class="tc-small mt-4 opacity-80">BERNARDO OLIVEIRA · PORTFÓLIO 2026</span>
   </div>
@@ -405,7 +405,7 @@
           <div class="relative w-full max-w-md sm:max-w-lg lg:max-w-none">
             
             <!-- Bloco de papel datilografado deslocado atrás da foto -->
-            <div class="typewall absolute -bottom-4 -right-4 sm:-bottom-6 sm:-right-6 w-4/5 h-4/5 bg-[#EFE6D2] -z-10 p-4 text-[11px] sm:text-xs text-right" aria-hidden="true">
+            <div class="typewall absolute -bottom-6 -left-3 sm:-bottom-10 sm:-left-12 w-4/5 h-4/5 bg-[#EFE6D2] -z-10 p-3 sm:p-4 text-[11px] sm:text-xs flex flex-col justify-end" aria-hidden="true">
               feira de santana, 2026. um estudante abre o terminal depois da meia-noite. compila, quebra, conserta, compila de novo. APIs, bancos de dados, portas lógicas. a pergunta é sempre a mesma: como isso funciona por dentro? e como se protege? hackathons, pitches, mapas de queimadas, câmeras que veem capacetes. curiosidade, disciplina, improviso. como no jazz, o tema é conhecido e o resto se aprende tocando. a próxima sessão começa agora.
               <span class="block mt-3 font-display text-3xl sm:text-4xl leading-none text-[#0B0B0C]">B.O. / 2026</span>
             </div>
@@ -1635,7 +1635,7 @@
       <div class="flex items-center gap-2">
         <span class="w-1.5 h-1.5 bg-[var(--accent-bg)]"></span>
         <span id="footerBreadcrumb" class="uppercase">
-          SESSÃO 01 / INÍCIO
+          SESSÃO 00 / INÍCIO
         </span>
       </div>
 
@@ -1844,10 +1844,10 @@
 
     // Mapeamento dos breadcrumbs do footer por aba
     const footerLabels = {
-      inicio: 'SESSÃO 01 / INÍCIO',
-      sobre: 'SESSÃO 02 / SOBRE & HABILIDADES',
-      projetos: 'SESSÃO 03 / PROJETOS',
-      contato: 'SESSÃO 04 / CONTATO'
+      inicio: 'SESSÃO 00 / INÍCIO',
+      sobre: 'SESSÃO 01 / SOBRE & HABILIDADES',
+      projetos: 'SESSÃO 02 / PROJETOS',
+      contato: 'SESSÃO 03 / CONTATO'
     };
 
     // Alternância de Abas com Suporte a URL Hash e Histórico
@@ -1907,10 +1907,10 @@
 
     // Cartão de título rápido, no estilo das vinhetas de intervalo
     const sessionNames = {
-      inicio: ['SESSÃO 01', 'INÍCIO'],
-      sobre: ['SESSÃO 02', 'SOBRE'],
-      projetos: ['SESSÃO 03', 'PROJETOS'],
-      contato: ['SESSÃO 04', 'CONTATO']
+      inicio: ['SESSÃO 00', 'INÍCIO'],
+      sobre: ['SESSÃO 01', 'SOBRE'],
+      projetos: ['SESSÃO 02', 'PROJETOS'],
+      contato: ['SESSÃO 03', 'CONTATO']
     };
     let titleCardTimer;
     function showTitleCard(tabId) {

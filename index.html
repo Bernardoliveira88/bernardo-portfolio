@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#0F1112">
+  <meta name="theme-color" content="#0B0B0C">
   <meta name="description" content="Portfólio de Bernardo Oliveira — Estudante de Engenharia da Computação, desenvolvedor full stack com foco em cibersegurança, IA aplicada e sistemas embarcados. Top 25 no NASA Space Apps Challenge 2026.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Bernardo Oliveira — Portfólio 2026">
@@ -15,10 +15,10 @@
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <link rel="preload" as="image" href="assets/retrato-bernardo.webp" fetchpriority="high">
 
-  <!-- Google Fonts: Playfair Display (Serif), Plus Jakarta Sans (Sans-serif), JetBrains Mono (Monospace) -->
+  <!-- Google Fonts: Anton (títulos condensados), Courier Prime (datilografia), Special Elite (textura), Plus Jakarta Sans (texto) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:ital,wght@0,700;0,800;0,900;1,700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Courier+Prime:wght@400;700&family=Special+Elite&family=Playfair+Display:ital,wght@0,700;0,800;0,900;1,700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -28,17 +28,18 @@
       theme: {
         extend: {
           colors: {
-            charcoal: '#0F1112',
-            ivory: '#ECE6DB',
-            crimson: '#B82E28',
-            'crimson-hover': '#cf352e',
-            muted: '#A8A8A0',
+            charcoal: '#0B0B0C',
+            ivory: '#EFE6D2',
+            crimson: '#C9252C',
+            muted: '#ABA597',
             'border-subtle': 'rgba(236, 230, 219, 0.12)'
           },
           fontFamily: {
             serif: ['"Playfair Display"', 'Georgia', 'serif'],
             sans: ['"Plus Jakarta Sans"', 'Inter', 'sans-serif'],
-            mono: ['"JetBrains Mono"', 'monospace']
+            mono: ['"Courier Prime"', '"Courier New"', 'monospace'],
+            display: ['Anton', 'Impact', 'sans-serif'],
+            type: ['"Special Elite"', '"Courier Prime"', 'monospace']
           },
           letterSpacing: {
             widest: '.2em',
@@ -51,17 +52,34 @@
 
   <style>
     /* Reset & Custom Editorial Styling */
+    /* Paleta "jazz noir": cada aba tem sua cor, como cartões de título */
     :root {
-      --bg: #0F1112;
-      --text: #ECE6DB;
-      --accent: #B82E28;
-      --muted: #A8A8A0;
-      --border: rgba(236, 230, 219, 0.12);
+      --bg: #0B0B0C;
+      --text: #EFE6D2;
+      --muted: #ABA597;
+      --border: rgba(239, 230, 210, 0.12);
+      --accent: #E3343B;        /* texto, bordas e detalhes */
+      --accent-bg: #C9252C;     /* blocos sólidos */
+      --on-accent: #EFE6D2;     /* texto sobre bloco sólido */
+      --accent-soft: rgba(227, 52, 59, 0.12);
+      --accent-line: rgba(227, 52, 59, 0.32);
+    }
+    body[data-tab="sobre"] {
+      --accent: #6C9BEA; --accent-bg: #2B5CB5; --on-accent: #EFE6D2;
+      --accent-soft: rgba(108, 155, 234, 0.12); --accent-line: rgba(108, 155, 234, 0.32);
+    }
+    body[data-tab="projetos"] {
+      --accent: #EDBB1F; --accent-bg: #E3AE12; --on-accent: #0B0B0C;
+      --accent-soft: rgba(237, 187, 31, 0.12); --accent-line: rgba(237, 187, 31, 0.32);
+    }
+    body[data-tab="contato"] {
+      --accent: #52B77F; --accent-bg: #2F7D52; --on-accent: #EFE6D2;
+      --accent-soft: rgba(82, 183, 127, 0.12); --accent-line: rgba(82, 183, 127, 0.32);
     }
 
     body {
-      background-color: #0F1112;
-      color: #ECE6DB;
+      background-color: #0B0B0C;
+      color: #EFE6D2;
       font-family: 'Plus Jakarta Sans', sans-serif;
       overflow-x: hidden;
       min-height: 100vh;
@@ -88,14 +106,14 @@
       height: 6px;
     }
     ::-webkit-scrollbar-track {
-      background: #0F1112;
+      background: #0B0B0C;
     }
     ::-webkit-scrollbar-thumb {
       background: #25282a;
       border-radius: 2px;
     }
     ::-webkit-scrollbar-thumb:hover {
-      background: #B82E28;
+      background: var(--accent);
     }
 
     /* Active Nav Link Marker */
@@ -110,13 +128,13 @@
       left: 0;
       width: 100%;
       height: 2px;
-      background-color: #B82E28;
+      background-color: var(--accent);
       transform: scaleX(0);
       transform-origin: center;
       transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
     }
     .nav-item.is-active {
-      color: #ECE6DB !important;
+      color: #EFE6D2 !important;
     }
     .nav-item.is-active::after {
       transform: scaleX(1);
@@ -144,6 +162,80 @@
       filter: grayscale(100%) contrast(125%) brightness(100%);
     }
 
+    /* ===== Camada visual "jazz noir" ===== */
+    body { transition: background-color .4s ease; }
+    .nav-item::after, .tab-section a, .tab-section button { transition-property: color, background-color, border-color, transform, filter; }
+
+    /* Títulos grandes, condensados e em caixa alta */
+    h1, h2, #section-projetos article h3, #modalTitle {
+      font-family: 'Anton', Impact, sans-serif;
+      font-weight: 400 !important;
+      text-transform: uppercase;
+      letter-spacing: .01em;
+    }
+    h1 { line-height: .92 !important; }
+    h2 { line-height: .98 !important; }
+    #section-projetos article h3 { letter-spacing: .03em; }
+
+    /* Barras verticais (persianas) */
+    .bars {
+      background-image: repeating-linear-gradient(90deg, rgba(11,11,12,.88) 0 9px, transparent 9px 34px);
+    }
+    .bars-soft {
+      background-image: repeating-linear-gradient(90deg, rgba(11,11,12,.35) 0 6px, transparent 6px 26px);
+    }
+
+    /* Retrato em duotone: silhueta escura sobre bloco de cor */
+    .portrait-duo { background: var(--accent-bg); transition: background-color .4s ease; }
+    .portrait-duo img {
+      mix-blend-mode: multiply;
+      filter: grayscale(100%) contrast(165%) brightness(108%);
+    }
+
+    /* Texto datilografado de fundo */
+    .typewall {
+      font-family: 'Special Elite', 'Courier Prime', monospace;
+      color: #0B0B0C;
+      line-height: 1.25;
+      word-spacing: .15em;
+      overflow: hidden;
+      user-select: none;
+    }
+
+    /* Miniaturas dos projetos em blocos de cor, como uma colagem */
+    #section-projetos article > div:nth-child(2) > div { position: relative; background-color: #1C3B73; }
+    #section-projetos article:nth-child(5n+2) > div:nth-child(2) > div { background-color: #5E4710; }
+    #section-projetos article:nth-child(5n+3) > div:nth-child(2) > div { background-color: #1E4D35; }
+    #section-projetos article:nth-child(5n+4) > div:nth-child(2) > div { background-color: #3E2A5E; }
+    #section-projetos article:nth-child(5n+5) > div:nth-child(2) > div { background-color: #154E58; }
+    #section-projetos article > div:nth-child(2) > div::after {
+      content: ''; position: absolute; inset: 0; pointer-events: none;
+      background-image: repeating-linear-gradient(90deg, rgba(0,0,0,.22) 0 5px, transparent 5px 22px);
+    }
+
+    /* Cartão de título entre as abas */
+    #titleCard {
+      position: fixed; inset: 0; z-index: 60;
+      display: flex; flex-direction: column; justify-content: center; align-items: flex-start;
+      padding: 0 8vw;
+      background-color: var(--accent-bg);
+      color: var(--on-accent);
+      opacity: 0; visibility: hidden; pointer-events: none;
+      clip-path: inset(0 100% 0 0);
+      transition: clip-path .32s cubic-bezier(.7,0,.3,1), opacity 0s linear .32s, visibility 0s linear .32s;
+    }
+    #titleCard.is-on {
+      opacity: 1; visibility: visible;
+      clip-path: inset(0 0 0 0);
+      transition: clip-path .32s cubic-bezier(.7,0,.3,1);
+    }
+    #titleCard .tc-big { font-family: 'Anton', Impact, sans-serif; font-size: clamp(3.5rem, 13vw, 11rem); line-height: .9; text-transform: uppercase; }
+    #titleCard .tc-small { font-family: 'Special Elite', monospace; font-size: clamp(.9rem, 2vw, 1.25rem); letter-spacing: .12em; }
+    @media (prefers-reduced-motion: reduce) {
+      #titleCard { display: none; }
+      body { transition: none; }
+    }
+
     /* Dialog backdrop */
     dialog::backdrop {
       background: rgba(10, 12, 13, 0.88);
@@ -152,29 +244,29 @@
     }
   </style>
 </head>
-<body class="selection:bg-[#B82E28] selection:text-[#ECE6DB] flex flex-col justify-between">
+<body class="selection:bg-[var(--accent-bg)] selection:text-[var(--on-accent)] flex flex-col justify-between">
   <!-- Subtle Grain Layer -->
   <div class="noise-overlay" aria-hidden="true"></div>
 
   <!-- Acessibilidade: Pular para o Conteúdo -->
-  <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-[#B82E28] focus:text-[#ECE6DB] focus:font-mono focus:text-sm">Pular para o conteúdo</a>
+  <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-[var(--accent-bg)] focus:text-[var(--on-accent)] focus:font-mono focus:text-sm">Pular para o conteúdo</a>
 
   <!-- ========================================== -->
   <!-- 2. HEADER FIXO / CONSISTENTE               -->
   <!-- ========================================== -->
-  <header class="sticky top-0 z-40 bg-[#0F1112]/95 backdrop-blur-md border-b border-[#ECE6DB]/10">
+  <header class="sticky top-0 z-40 bg-[#0B0B0C]/95 backdrop-blur-md border-b border-[#EFE6D2]/10">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 h-20 sm:h-24 flex items-center justify-between">
       
       <!-- Esquerda: Logo B.O. + Bernardo Oliveira -->
-      <a href="#inicio" onclick="switchTab('inicio'); return false;" class="flex items-center gap-3.5 group focus:outline-none focus-visible:ring-1 focus-visible:ring-[#B82E28]">
-        <span class="font-serif font-black text-3xl sm:text-4xl tracking-tighter text-[#ECE6DB] group-hover:text-[#B82E28] transition-colors leading-none">
+      <a href="#inicio" onclick="switchTab('inicio'); return false;" class="flex items-center gap-3.5 group focus:outline-none focus-visible:ring-1 focus-visible:ring-[var(--accent)]">
+        <span class="font-display text-3xl sm:text-4xl tracking-tight text-[#EFE6D2] group-hover:text-[var(--accent)] transition-colors leading-none">
           B.O.
         </span>
-        <div class="flex flex-col justify-center border-l border-[#ECE6DB]/15 pl-3">
-          <span class="font-sans font-bold text-xs sm:text-sm tracking-widest text-[#ECE6DB] leading-tight">
+        <div class="flex flex-col justify-center border-l border-[#EFE6D2]/15 pl-3">
+          <span class="font-sans font-bold text-xs sm:text-sm tracking-widest text-[#EFE6D2] leading-tight">
             BERNARDO OLIVEIRA
           </span>
-          <span class="font-mono text-[10px] tracking-wider text-[#A8A8A0] leading-tight mt-0.5">
+          <span class="font-mono text-[10px] tracking-wider text-[#ABA597] leading-tight mt-0.5">
             PORTFÓLIO / 2026
           </span>
         </div>
@@ -182,23 +274,23 @@
 
       <!-- Direita: Navegação Horizontal no Desktop -->
       <nav class="hidden md:flex items-center space-x-9" aria-label="Navegação Principal">
-        <a href="#inicio" onclick="switchTab('inicio'); return false;" data-tab="inicio" class="nav-item is-active text-sm font-medium text-[#A8A8A0] hover:text-[#ECE6DB] py-2">
+        <a href="#inicio" onclick="switchTab('inicio'); return false;" data-tab="inicio" class="nav-item is-active text-sm font-medium text-[#ABA597] hover:text-[#EFE6D2] py-2">
           Início
         </a>
-        <a href="#sobre" onclick="switchTab('sobre'); return false;" data-tab="sobre" class="nav-item text-sm font-medium text-[#A8A8A0] hover:text-[#ECE6DB] py-2">
+        <a href="#sobre" onclick="switchTab('sobre'); return false;" data-tab="sobre" class="nav-item text-sm font-medium text-[#ABA597] hover:text-[#EFE6D2] py-2">
           Sobre
         </a>
-        <a href="#projetos" onclick="switchTab('projetos'); return false;" data-tab="projetos" class="nav-item text-sm font-medium text-[#A8A8A0] hover:text-[#ECE6DB] py-2">
+        <a href="#projetos" onclick="switchTab('projetos'); return false;" data-tab="projetos" class="nav-item text-sm font-medium text-[#ABA597] hover:text-[#EFE6D2] py-2">
           Projetos
         </a>
-        <a href="#contato" onclick="switchTab('contato'); return false;" data-tab="contato" class="nav-item text-sm font-medium text-[#A8A8A0] hover:text-[#ECE6DB] py-2">
+        <a href="#contato" onclick="switchTab('contato'); return false;" data-tab="contato" class="nav-item text-sm font-medium text-[#ABA597] hover:text-[#EFE6D2] py-2">
           Contato
         </a>
       </nav>
 
       <!-- Botão Menu Mobile -->
       <div class="flex md:hidden items-center gap-2">
-        <button id="mobileMenuBtn" aria-label="Abrir Menu de Navegação" aria-expanded="false" class="p-2.5 text-[#ECE6DB] hover:text-[#B82E28] focus:outline-none focus:ring-1 focus:ring-[#B82E28]">
+        <button id="mobileMenuBtn" aria-label="Abrir Menu de Navegação" aria-expanded="false" class="p-2.5 text-[#EFE6D2] hover:text-[var(--accent)] focus:outline-none focus:ring-1 focus:ring-[var(--accent)]">
           <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path id="menuIcon" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
           </svg>
@@ -208,17 +300,17 @@
     </div>
 
     <!-- Dropdown / Gaveta Mobile -->
-    <div id="mobileMenu" class="hidden md:hidden border-b border-[#ECE6DB]/10 bg-[#0F1112] px-6 py-4 space-y-3">
-      <a href="#inicio" onclick="switchTab('inicio'); toggleMobileMenu(false); return false;" data-tab-mobile="inicio" class="block py-2 text-sm font-medium text-[#ECE6DB] border-l-2 border-[#B82E28] pl-3">
+    <div id="mobileMenu" class="hidden md:hidden border-b border-[#EFE6D2]/10 bg-[#0B0B0C] px-6 py-4 space-y-3">
+      <a href="#inicio" onclick="switchTab('inicio'); toggleMobileMenu(false); return false;" data-tab-mobile="inicio" class="block py-2 text-sm font-medium text-[#EFE6D2] border-l-2 border-[var(--accent)] pl-3">
         Início
       </a>
-      <a href="#sobre" onclick="switchTab('sobre'); toggleMobileMenu(false); return false;" data-tab-mobile="sobre" class="block py-2 text-sm font-medium text-[#A8A8A0] hover:text-[#ECE6DB] border-l-2 border-transparent pl-3">
+      <a href="#sobre" onclick="switchTab('sobre'); toggleMobileMenu(false); return false;" data-tab-mobile="sobre" class="block py-2 text-sm font-medium text-[#ABA597] hover:text-[#EFE6D2] border-l-2 border-transparent pl-3">
         Sobre
       </a>
-      <a href="#projetos" onclick="switchTab('projetos'); toggleMobileMenu(false); return false;" data-tab-mobile="projetos" class="block py-2 text-sm font-medium text-[#A8A8A0] hover:text-[#ECE6DB] border-l-2 border-transparent pl-3">
+      <a href="#projetos" onclick="switchTab('projetos'); toggleMobileMenu(false); return false;" data-tab-mobile="projetos" class="block py-2 text-sm font-medium text-[#ABA597] hover:text-[#EFE6D2] border-l-2 border-transparent pl-3">
         Projetos
       </a>
-      <a href="#contato" onclick="switchTab('contato'); toggleMobileMenu(false); return false;" data-tab-mobile="contato" class="block py-2 text-sm font-medium text-[#A8A8A0] hover:text-[#ECE6DB] border-l-2 border-transparent pl-3">
+      <a href="#contato" onclick="switchTab('contato'); toggleMobileMenu(false); return false;" data-tab-mobile="contato" class="block py-2 text-sm font-medium text-[#ABA597] hover:text-[#EFE6D2] border-l-2 border-transparent pl-3">
         Contato
       </a>
     </div>
@@ -227,6 +319,13 @@
   <!-- ========================================== -->
   <!-- CONTEÚDO PRINCIPAL (ABAS / SEÇÕES)         -->
   <!-- ========================================== -->
+  <!-- Cartão de título exibido na troca de abas -->
+  <div id="titleCard" class="bars-soft" aria-hidden="true">
+    <span class="tc-small" id="tcSmall">SESSÃO 01</span>
+    <span class="tc-big" id="tcBig">INÍCIO</span>
+    <span class="tc-small mt-4 opacity-80">BERNARDO OLIVEIRA · PORTFÓLIO 2026</span>
+  </div>
+
   <main id="main-content" class="flex-grow flex flex-col justify-center">
 
     <!-- ========================================== -->
@@ -241,61 +340,61 @@
         <div class="lg:col-span-7 flex flex-col items-start">
           
           <!-- Eyebrow em vermelho caixa alta -->
-          <p class="font-mono text-xs sm:text-sm font-semibold tracking-super-wide text-[#B82E28] uppercase mb-4">
+          <p class="font-mono text-xs sm:text-sm font-semibold tracking-super-wide text-[var(--accent)] uppercase mb-4">
             ESTUDANTE DE ENGENHARIA DA COMPUTAÇÃO
           </p>
 
           <!-- Título Principal gigante em duas linhas -->
-          <h1 class="font-sans text-5xl sm:text-6xl md:text-7xl lg:text-[5.5rem] font-extrabold tracking-tight text-[#ECE6DB] leading-[1.02] mb-8">
+          <h1 class="font-sans text-5xl sm:text-6xl md:text-7xl lg:text-[5.5rem] font-extrabold tracking-tight text-[#EFE6D2] leading-[1.02] mb-8">
             Bernardo<br>Oliveira
           </h1>
 
           <!-- Bloco com barra vertical vermelha à esquerda -->
-          <div class="border-l-2 border-[#B82E28] pl-5 mb-6 space-y-1">
-            <p class="text-[#ECE6DB] font-bold text-base sm:text-lg">
+          <div class="border-l-2 border-[var(--accent)] pl-5 mb-6 space-y-1">
+            <p class="text-[#EFE6D2] font-bold text-base sm:text-lg">
               Desenvolvedor Full Stack · Foco em Cibersegurança
             </p>
-            <p class="text-[#A8A8A0] text-sm sm:text-base">
+            <p class="text-[#ABA597] text-sm sm:text-base">
               APIs e bancos de dados · IA aplicada · Sistemas embarcados
             </p>
           </div>
 
           <!-- Parágrafo de Apresentação -->
-          <p class="text-[#A8A8A0] text-base sm:text-lg leading-relaxed max-w-xl mb-9">
+          <p class="text-[#ABA597] text-base sm:text-lg leading-relaxed max-w-xl mb-9">
             Construindo software para problemas reais, do back-end à interface, explorando tecnologia com curiosidade, disciplina e aprendizado contínuo.
           </p>
 
           <!-- Botões de Ação (CTAs) -->
           <div class="flex flex-wrap items-center gap-4 mb-10 w-full sm:w-auto">
-            <a href="#projetos" onclick="switchTab('projetos'); return false;" class="inline-flex items-center justify-center gap-3 px-7 py-3.5 bg-[#B82E28] hover:bg-[#cf352e] text-[#ECE6DB] text-xs sm:text-sm font-mono font-semibold tracking-wider uppercase transition-all duration-200 shadow-lg shadow-[#B82E28]/15 hover:shadow-[#B82E28]/30 group">
+            <a href="#projetos" onclick="switchTab('projetos'); return false;" class="inline-flex items-center justify-center gap-3 px-7 py-3.5 bg-[var(--accent-bg)] hover:brightness-110 text-[var(--on-accent)] text-xs sm:text-sm font-mono font-semibold tracking-wider uppercase transition-all duration-200 group">
               <span>VER PROJETOS</span>
               <span class="group-hover:translate-x-1 transition-transform">-></span>
             </a>
-            <a href="#sobre" onclick="switchTab('sobre'); return false;" class="inline-flex items-center justify-center px-7 py-3.5 border border-[#ECE6DB]/20 hover:border-[#ECE6DB]/50 text-[#ECE6DB] text-xs sm:text-sm font-mono font-medium tracking-wider uppercase hover:bg-white/[0.03] transition-all duration-200">
+            <a href="#sobre" onclick="switchTab('sobre'); return false;" class="inline-flex items-center justify-center px-7 py-3.5 border border-[#EFE6D2]/20 hover:border-[#EFE6D2]/50 text-[#EFE6D2] text-xs sm:text-sm font-mono font-medium tracking-wider uppercase hover:bg-white/[0.03] transition-all duration-200">
               SOBRE MIM
             </a>
           </div>
 
           <!-- Destaque: Arena Universitária (leva ao bloco completo em Sobre) -->
-          <a href="#sobre" onclick="goToArena(); return false;" aria-label="3º lugar nacional na Arena Universitária — ver detalhes" class="group flex items-center gap-4 sm:gap-5 w-full max-w-xl mb-9 border border-[#ECE6DB]/10 border-l-2 border-l-[#B82E28] bg-white/[0.02] hover:bg-white/[0.045] hover:border-[#ECE6DB]/25 hover:border-l-[#B82E28] px-4 sm:px-5 py-4 transition-colors duration-200 focus:outline-none focus-visible:ring-1 focus-visible:ring-[#B82E28]">
-            <span class="font-serif font-black text-5xl sm:text-6xl text-[#B82E28] leading-none flex-shrink-0" aria-hidden="true">3º</span>
+          <a href="#sobre" onclick="goToArena(); return false;" aria-label="3º lugar nacional na Arena Universitária — ver detalhes" class="group flex items-center gap-4 sm:gap-5 w-full max-w-xl mb-9 border border-[#EFE6D2]/10 border-l-2 border-l-[var(--accent)] bg-white/[0.02] hover:bg-white/[0.045] hover:border-[#EFE6D2]/25 hover:border-l-[var(--accent)] px-4 sm:px-5 py-4 transition-colors duration-200 focus:outline-none focus-visible:ring-1 focus-visible:ring-[var(--accent)]">
+            <span class="font-display text-5xl sm:text-6xl text-[var(--accent)] leading-none flex-shrink-0" aria-hidden="true">3º</span>
             <span class="flex flex-col min-w-0">
-              <span class="font-mono text-[10px] tracking-widest text-[#B82E28] uppercase font-semibold mb-1">DESTAQUE · SET/2026</span>
-              <span class="font-sans font-bold text-sm sm:text-base text-[#ECE6DB] leading-snug">3º lugar nacional na Arena Universitária</span>
-              <span class="text-xs text-[#A8A8A0] mt-0.5">1º lugar estadual · programa de 40h</span>
+              <span class="font-mono text-[10px] tracking-widest text-[var(--accent)] uppercase font-semibold mb-1">DESTAQUE · SET/2026</span>
+              <span class="font-sans font-bold text-sm sm:text-base text-[#EFE6D2] leading-snug">3º lugar nacional na Arena Universitária</span>
+              <span class="text-xs text-[#ABA597] mt-0.5">1º lugar estadual · programa de 40h</span>
             </span>
-            <span class="ml-auto pl-2 font-mono text-sm text-[#B82E28] group-hover:translate-x-1 transition-transform flex-shrink-0" aria-hidden="true">-></span>
+            <span class="ml-auto pl-2 font-mono text-sm text-[var(--accent)] group-hover:translate-x-1 transition-transform flex-shrink-0" aria-hidden="true">-></span>
           </a>
 
           <!-- Indicadores de Status -->
-          <div class="flex flex-wrap items-center gap-6 text-xs font-mono text-[#A8A8A0]">
+          <div class="flex flex-wrap items-center gap-6 text-xs font-mono text-[#ABA597]">
             <div class="flex items-center gap-2">
-              <span class="w-2 h-2 rounded-full bg-[#B82E28]"></span>
+              <span class="w-2 h-2 rounded-full bg-[var(--accent-bg)]"></span>
               <span>Feira de Santana, BA</span>
             </div>
             <div class="flex items-center gap-2">
               <span class="w-2 h-2 rounded-full bg-[#4CAF50] shadow-[0_0_8px_rgba(76,175,80,0.6)]"></span>
-              <span class="text-[#ECE6DB]">Aberto a oportunidades</span>
+              <span class="text-[#EFE6D2]">Aberto a oportunidades</span>
             </div>
           </div>
 
@@ -305,15 +404,19 @@
         <div class="lg:col-span-5 flex justify-center lg:justify-end">
           <div class="relative w-full max-w-md sm:max-w-lg lg:max-w-none">
             
-            <!-- Bloco Vermelho Sólido Deslocado Atrás da Foto (canto inferior/direito) -->
-            <div class="absolute -bottom-4 -right-4 sm:-bottom-6 sm:-right-6 w-4/5 h-4/5 bg-[#B82E28] -z-10" aria-hidden="true"></div>
+            <!-- Bloco de papel datilografado deslocado atrás da foto -->
+            <div class="typewall absolute -bottom-4 -right-4 sm:-bottom-6 sm:-right-6 w-4/5 h-4/5 bg-[#EFE6D2] -z-10 p-4 text-[11px] sm:text-xs text-right" aria-hidden="true">
+              feira de santana, 2026. um estudante abre o terminal depois da meia-noite. compila, quebra, conserta, compila de novo. APIs, bancos de dados, portas lógicas. a pergunta é sempre a mesma: como isso funciona por dentro? e como se protege? hackathons, pitches, mapas de queimadas, câmeras que veem capacetes. curiosidade, disciplina, improviso. como no jazz, o tema é conhecido e o resto se aprende tocando. a próxima sessão começa agora.
+              <span class="block mt-3 font-display text-3xl sm:text-4xl leading-none text-[#0B0B0C]">B.O. / 2026</span>
+            </div>
 
-            <!-- Moldura da Foto com Borda Sutil -->
-            <div class="relative border border-[#ECE6DB]/15 bg-[#0F1112] overflow-hidden shadow-2xl">
+            <!-- Moldura da Foto: duotone na cor da aba, com persianas -->
+            <div class="portrait-duo relative border border-[#EFE6D2]/15 overflow-hidden shadow-2xl">
+              <div class="bars-soft absolute inset-0 z-10 pointer-events-none" aria-hidden="true"></div>
               <img 
                 src="assets/retrato-bernardo.webp" 
-                alt="Retrato fotográfico de Bernardo Oliveira em preto e branco" 
-                class="portrait-editorial w-full h-[430px] sm:h-[490px] lg:h-[530px] object-cover object-top"
+                alt="Retrato de Bernardo Oliveira em alto contraste sobre fundo colorido" 
+                class="w-full h-[430px] sm:h-[490px] lg:h-[530px] object-cover object-top"
                 width="800"
                 height="1000"
               >
@@ -321,8 +424,8 @@
 
             <!-- Ao lado direito da foto, alinhado ao topo: número 01 e palavras empilhadas -->
             <div class="absolute -right-2 sm:-right-12 top-0 flex flex-col items-start pl-3 pointer-events-none">
-              <span class="font-mono font-bold text-sm text-[#B82E28] leading-none mb-2">01</span>
-              <div class="flex flex-col space-y-1 text-[9px] font-mono tracking-widest text-[#A8A8A0] uppercase">
+              <span class="font-mono font-bold text-sm text-[var(--accent)] leading-none mb-2">01</span>
+              <div class="flex flex-col space-y-1 text-[9px] font-mono tracking-widest text-[#ABA597] uppercase">
                 <span>TECNOLOGIA</span>
                 <span>DISCIPLINA</span>
                 <span>CURIOSIDADE</span>
@@ -335,17 +438,17 @@
       </div>
 
       <!-- Barra Inferior de Pilares (3 Colunas divididas por linha vertical sutil) -->
-      <div class="mt-16 sm:mt-20 pt-8 border-t border-[#ECE6DB]/10">
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-0 md:divide-x md:divide-[#ECE6DB]/10">
+      <div class="mt-16 sm:mt-20 pt-8 border-t border-[#EFE6D2]/10">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-0 md:divide-x md:divide-[#EFE6D2]/10">
           
           <!-- Pilar 01 -->
           <div class="md:pr-8 flex items-start gap-4">
-            <span class="font-mono font-bold text-sm text-[#B82E28] mt-0.5">01</span>
+            <span class="font-mono font-bold text-sm text-[var(--accent)] mt-0.5">01</span>
             <div>
-              <h3 class="font-sans font-bold text-sm text-[#ECE6DB] tracking-wide uppercase mb-1">
+              <h3 class="font-sans font-bold text-sm text-[#EFE6D2] tracking-wide uppercase mb-1">
                 FULL STACK
               </h3>
-              <p class="text-xs text-[#A8A8A0] leading-relaxed">
+              <p class="text-xs text-[#ABA597] leading-relaxed">
                 APIs, bancos de dados e interfaces web responsivas.
               </p>
             </div>
@@ -353,12 +456,12 @@
 
           <!-- Pilar 02 -->
           <div class="md:px-8 flex items-start gap-4">
-            <span class="font-mono font-bold text-sm text-[#B82E28] mt-0.5">02</span>
+            <span class="font-mono font-bold text-sm text-[var(--accent)] mt-0.5">02</span>
             <div>
-              <h3 class="font-sans font-bold text-sm text-[#ECE6DB] tracking-wide uppercase mb-1">
+              <h3 class="font-sans font-bold text-sm text-[#EFE6D2] tracking-wide uppercase mb-1">
                 IA APLICADA
               </h3>
-              <p class="text-xs text-[#A8A8A0] leading-relaxed">
+              <p class="text-xs text-[#ABA597] leading-relaxed">
                 Integração de LLMs e automação de tarefas.
               </p>
             </div>
@@ -366,12 +469,12 @@
 
           <!-- Pilar 03 -->
           <div class="md:pl-8 flex items-start gap-4">
-            <span class="font-mono font-bold text-sm text-[#B82E28] mt-0.5">03</span>
+            <span class="font-mono font-bold text-sm text-[var(--accent)] mt-0.5">03</span>
             <div>
-              <h3 class="font-sans font-bold text-sm text-[#ECE6DB] tracking-wide uppercase mb-1">
+              <h3 class="font-sans font-bold text-sm text-[#EFE6D2] tracking-wide uppercase mb-1">
                 SEGURANÇA & HARDWARE
               </h3>
-              <p class="text-xs text-[#A8A8A0] leading-relaxed">
+              <p class="text-xs text-[#ABA597] leading-relaxed">
                 Rumo à cibersegurança, com base em lógica digital e sistemas embarcados.
               </p>
             </div>
@@ -393,15 +496,15 @@
         
         <!-- Esquerda: Narrativa e Metadados -->
         <div class="lg:col-span-7 space-y-6">
-          <p class="font-mono text-xs font-semibold tracking-super-wide text-[#B82E28] uppercase">
+          <p class="font-mono text-xs font-semibold tracking-super-wide text-[var(--accent)] uppercase">
             01 / SOBRE MIM
           </p>
 
-          <h2 class="font-sans text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-[#ECE6DB] leading-tight">
+          <h2 class="font-sans text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-[#EFE6D2] leading-tight">
             Tecnologia, disciplina e curiosidade.
           </h2>
 
-          <div class="space-y-4 text-sm sm:text-base text-[#A8A8A0] leading-relaxed">
+          <div class="space-y-4 text-sm sm:text-base text-[#ABA597] leading-relaxed">
             <p>
               Sou estudante de Engenharia da Computação na UNIFAN, com perfil full stack e foco em construir software para problemas reais: de APIs, bancos de dados e integração com IA a interfaces web responsivas. Uno base técnica em C/C++, JavaScript/TypeScript, Node.js e Python a fundamentos de hardware e lógica digital.
             </p>
@@ -414,28 +517,28 @@
           </div>
 
           <!-- Mini-grid de 3 colunas abaixo de linha divisória -->
-          <div class="pt-6 border-t border-[#ECE6DB]/10 grid grid-cols-1 sm:grid-cols-3 gap-6">
+          <div class="pt-6 border-t border-[#EFE6D2]/10 grid grid-cols-1 sm:grid-cols-3 gap-6">
             <div>
-              <span class="block font-mono text-[10px] tracking-widest text-[#B82E28] uppercase mb-1">
+              <span class="block font-mono text-[10px] tracking-widest text-[var(--accent)] uppercase mb-1">
                 LOCALIZAÇÃO
               </span>
-              <span class="text-xs sm:text-sm text-[#ECE6DB] font-medium">
+              <span class="text-xs sm:text-sm text-[#EFE6D2] font-medium">
                 Feira de Santana, BA
               </span>
             </div>
             <div>
-              <span class="block font-mono text-[10px] tracking-widest text-[#B82E28] uppercase mb-1">
+              <span class="block font-mono text-[10px] tracking-widest text-[var(--accent)] uppercase mb-1">
                 FORMAÇÃO
               </span>
-              <span class="text-xs sm:text-sm text-[#ECE6DB] font-medium">
+              <span class="text-xs sm:text-sm text-[#EFE6D2] font-medium">
                 Engenharia da Computação · UNIFAN (2026–2029)
               </span>
             </div>
             <div>
-              <span class="block font-mono text-[10px] tracking-widest text-[#B82E28] uppercase mb-1">
+              <span class="block font-mono text-[10px] tracking-widest text-[var(--accent)] uppercase mb-1">
                 IDIOMAS
               </span>
-              <span class="text-xs sm:text-sm text-[#ECE6DB] font-medium">
+              <span class="text-xs sm:text-sm text-[#EFE6D2] font-medium">
                 Português nativo · Inglês avançado
               </span>
             </div>
@@ -443,13 +546,13 @@
 
           <!-- Botões para Baixar Currículo Oficial (PT e EN) -->
           <div class="pt-2 flex flex-wrap gap-3">
-            <a href="assets/Curriculo_Bernardo_Oliveira.pdf" download class="inline-flex items-center gap-2.5 px-5 py-2.5 border border-[#ECE6DB]/20 hover:border-[#B82E28] text-xs font-mono tracking-wider uppercase text-[#ECE6DB] hover:text-[#B82E28] transition-colors">
+            <a href="assets/Curriculo_Bernardo_Oliveira.pdf" download class="inline-flex items-center gap-2.5 px-5 py-2.5 border border-[#EFE6D2]/20 hover:border-[var(--accent)] text-xs font-mono tracking-wider uppercase text-[#EFE6D2] hover:text-[var(--accent)] transition-colors">
               <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v12m0 0l-3-3m3 3l3-3m-8 7h10"></path>
               </svg>
               <span>BAIXAR CURRÍCULO (PT)</span>
             </a>
-            <a href="assets/Resume_Bernardo_Oliveira_EN.pdf" download class="inline-flex items-center gap-2.5 px-5 py-2.5 border border-[#ECE6DB]/20 hover:border-[#B82E28] text-xs font-mono tracking-wider uppercase text-[#ECE6DB] hover:text-[#B82E28] transition-colors">
+            <a href="assets/Resume_Bernardo_Oliveira_EN.pdf" download class="inline-flex items-center gap-2.5 px-5 py-2.5 border border-[#EFE6D2]/20 hover:border-[var(--accent)] text-xs font-mono tracking-wider uppercase text-[#EFE6D2] hover:text-[var(--accent)] transition-colors">
               <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v12m0 0l-3-3m3 3l3-3m-8 7h10"></path>
               </svg>
@@ -464,22 +567,22 @@
           <div class="relative w-full max-w-sm sm:max-w-md">
             
             <!-- Moldura da foto em P&B -->
-            <div class="border border-[#ECE6DB]/15 bg-[#0F1112] overflow-hidden">
+            <div class="portrait-duo relative border border-[#EFE6D2]/15 overflow-hidden"><div class="bars-soft absolute inset-0 z-10 pointer-events-none" aria-hidden="true"></div>
               <img 
                 src="assets/retrato-bernardo.webp" 
                 alt="Bernardo Oliveira" 
-                class="portrait-editorial w-full h-[320px] sm:h-[370px] object-cover object-center"
+                class="w-full h-[320px] sm:h-[370px] object-cover object-center"
               >
             </div>
 
             <!-- Quadrado vermelho no canto inferior esquerdo com legenda -->
             <div class="flex items-center gap-4 mt-4">
-              <div class="w-8 h-8 bg-[#B82E28] flex-shrink-0" aria-hidden="true"></div>
+              <div class="w-8 h-8 bg-[var(--accent-bg)] flex-shrink-0" aria-hidden="true"></div>
               <div>
-                <p class="font-mono text-[10px] tracking-widest text-[#ECE6DB] uppercase font-bold">
+                <p class="font-mono text-[10px] tracking-widest text-[#EFE6D2] uppercase font-bold">
                   APRENDIZADO CONTÍNUO
                 </p>
-                <p class="text-xs text-[#A8A8A0]">
+                <p class="text-xs text-[#ABA597]">
                   Projetos, pessoas e prática.
                 </p>
               </div>
@@ -491,43 +594,43 @@
       </div>
 
       <!-- Destaque: Arena Universitária — 3º lugar nacional -->
-      <div id="destaque-arena" class="scroll-mt-28 sm:scroll-mt-32 mb-16 lg:mb-20 border border-[#ECE6DB]/10 border-l-4 border-l-[#B82E28] bg-white/[0.02]">
+      <div id="destaque-arena" class="scroll-mt-28 sm:scroll-mt-32 mb-16 lg:mb-20 border border-[#EFE6D2]/10 border-l-4 border-l-[var(--accent)] bg-white/[0.02]">
         <div class="grid grid-cols-1 lg:grid-cols-12">
 
           <!-- Colocação em tipografia editorial -->
-          <div class="lg:col-span-4 flex items-center gap-5 p-6 sm:p-8 border-b lg:border-b-0 lg:border-r border-[#ECE6DB]/10">
-            <span class="font-serif font-black text-7xl sm:text-8xl text-[#B82E28] leading-none" aria-hidden="true">3º</span>
+          <div class="lg:col-span-4 flex items-center gap-5 p-6 sm:p-8 border-b lg:border-b-0 lg:border-r border-[#EFE6D2]/10">
+            <span class="font-display text-7xl sm:text-8xl text-[var(--accent)] leading-none" aria-hidden="true">3º</span>
             <div>
-              <p class="font-mono text-[10px] tracking-widest text-[#A8A8A0] uppercase mb-1">LUGAR NACIONAL</p>
-              <p class="font-sans font-extrabold text-lg sm:text-xl text-[#ECE6DB] leading-tight tracking-tight">Arena<br>Universitária</p>
-              <p class="font-mono text-[10px] tracking-wider text-[#A8A8A0]/80 uppercase mt-2">Set/2026</p>
+              <p class="font-mono text-[10px] tracking-widest text-[#ABA597] uppercase mb-1">LUGAR NACIONAL</p>
+              <p class="font-sans font-extrabold text-lg sm:text-xl text-[#EFE6D2] leading-tight tracking-tight">Arena<br>Universitária</p>
+              <p class="font-mono text-[10px] tracking-wider text-[#ABA597]/80 uppercase mt-2">Set/2026</p>
             </div>
           </div>
 
           <!-- Narrativa e números -->
           <div class="lg:col-span-8 p-6 sm:p-8">
-            <p class="font-mono text-xs font-semibold tracking-super-wide text-[#B82E28] uppercase mb-3">
+            <p class="font-mono text-xs font-semibold tracking-super-wide text-[var(--accent)] uppercase mb-3">
               EXPERIÊNCIA EM DESTAQUE
             </p>
-            <h3 class="font-sans text-2xl sm:text-3xl font-extrabold tracking-tight text-[#ECE6DB] leading-tight mb-3">
+            <h3 class="font-sans text-2xl sm:text-3xl font-extrabold tracking-tight text-[#EFE6D2] leading-tight mb-3">
               A experiência mais valiosa da minha trajetória até aqui.
             </h3>
-            <p class="text-sm sm:text-base text-[#A8A8A0] leading-relaxed max-w-2xl">
+            <p class="text-sm sm:text-base text-[#ABA597] leading-relaxed max-w-2xl">
               Pódio nacional na Arena Universitária, depois de conquistar o 1º lugar estadual. Um programa de 40h em liderança, trabalho em equipe, pensamento crítico e tomada de decisão.
             </p>
 
-            <dl class="mt-6 pt-6 border-t border-[#ECE6DB]/10 grid grid-cols-3 gap-4 sm:gap-6">
+            <dl class="mt-6 pt-6 border-t border-[#EFE6D2]/10 grid grid-cols-3 gap-4 sm:gap-6">
               <div>
-                <dt class="font-mono text-[10px] tracking-widest text-[#B82E28] uppercase mb-1">NACIONAL</dt>
-                <dd class="font-sans font-bold text-base sm:text-lg text-[#ECE6DB]">3º lugar</dd>
+                <dt class="font-mono text-[10px] tracking-widest text-[var(--accent)] uppercase mb-1">NACIONAL</dt>
+                <dd class="font-sans font-bold text-base sm:text-lg text-[#EFE6D2]">3º lugar</dd>
               </div>
               <div>
-                <dt class="font-mono text-[10px] tracking-widest text-[#B82E28] uppercase mb-1">ESTADUAL</dt>
-                <dd class="font-sans font-bold text-base sm:text-lg text-[#ECE6DB]">1º lugar</dd>
+                <dt class="font-mono text-[10px] tracking-widest text-[var(--accent)] uppercase mb-1">ESTADUAL</dt>
+                <dd class="font-sans font-bold text-base sm:text-lg text-[#EFE6D2]">1º lugar</dd>
               </div>
               <div>
-                <dt class="font-mono text-[10px] tracking-widest text-[#B82E28] uppercase mb-1">PROGRAMA</dt>
-                <dd class="font-sans font-bold text-base sm:text-lg text-[#ECE6DB]">40 horas</dd>
+                <dt class="font-mono text-[10px] tracking-widest text-[var(--accent)] uppercase mb-1">PROGRAMA</dt>
+                <dd class="font-sans font-bold text-base sm:text-lg text-[#EFE6D2]">40 horas</dd>
               </div>
             </dl>
           </div>
@@ -536,153 +639,153 @@
       </div>
 
       <!-- Parte Inferior (02 / HABILIDADES) -->
-      <div class="border-t border-[#ECE6DB]/10 pt-12 sm:pt-16">
-        <p class="font-mono text-xs font-semibold tracking-super-wide text-[#B82E28] uppercase mb-2">
+      <div class="border-t border-[#EFE6D2]/10 pt-12 sm:pt-16">
+        <p class="font-mono text-xs font-semibold tracking-super-wide text-[var(--accent)] uppercase mb-2">
           02 / HABILIDADES
         </p>
 
-        <h3 class="font-sans text-2xl sm:text-3xl font-extrabold tracking-tight text-[#ECE6DB] mb-8">
+        <h3 class="font-sans text-2xl sm:text-3xl font-extrabold tracking-tight text-[#EFE6D2] mb-8">
           Ferramentas para construir boas ideias.
         </h3>
 
         <!-- Tabela Editorial de Linhas Horizontais -->
-        <div class="divide-y divide-[#ECE6DB]/10 border-y border-[#ECE6DB]/10">
+        <div class="divide-y divide-[#EFE6D2]/10 border-y border-[#EFE6D2]/10">
           
           <!-- Linha 1: LINGUAGENS -->
           <div class="py-4 sm:py-5 grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-6 items-baseline">
-            <span class="sm:col-span-4 font-mono text-xs font-semibold tracking-wider text-[#B82E28] uppercase">
+            <span class="sm:col-span-4 font-mono text-xs font-semibold tracking-wider text-[var(--accent)] uppercase">
               LINGUAGENS
             </span>
-            <span class="sm:col-span-8 text-sm sm:text-base text-[#ECE6DB] font-medium leading-relaxed">
-              C <span class="text-[#A8A8A0] font-normal">·</span> C++ <span class="text-[#A8A8A0] font-normal">·</span> JavaScript <span class="text-[#A8A8A0] font-normal">·</span> TypeScript <span class="text-[#A8A8A0] font-normal">·</span> PHP <span class="text-[#A8A8A0] font-normal">·</span> HTML5 <span class="text-[#A8A8A0] font-normal">·</span> CSS3 <span class="text-[#A8A8A0] font-normal">·</span> Python <span class="text-[#A8A8A0] font-normal">·</span> SQL
+            <span class="sm:col-span-8 text-sm sm:text-base text-[#EFE6D2] font-medium leading-relaxed">
+              C <span class="text-[#ABA597] font-normal">·</span> C++ <span class="text-[#ABA597] font-normal">·</span> JavaScript <span class="text-[#ABA597] font-normal">·</span> TypeScript <span class="text-[#ABA597] font-normal">·</span> PHP <span class="text-[#ABA597] font-normal">·</span> HTML5 <span class="text-[#ABA597] font-normal">·</span> CSS3 <span class="text-[#ABA597] font-normal">·</span> Python <span class="text-[#ABA597] font-normal">·</span> SQL
             </span>
           </div>
 
           <!-- Linha 2: BACK-END & APIs -->
           <div class="py-4 sm:py-5 grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-6 items-baseline">
-            <span class="sm:col-span-4 font-mono text-xs font-semibold tracking-wider text-[#B82E28] uppercase">
+            <span class="sm:col-span-4 font-mono text-xs font-semibold tracking-wider text-[var(--accent)] uppercase">
               BACK-END & APIs
             </span>
-            <span class="sm:col-span-8 text-sm sm:text-base text-[#ECE6DB] font-medium leading-relaxed">
-              Node.js <span class="text-[#A8A8A0] font-normal">·</span> Fastify <span class="text-[#A8A8A0] font-normal">·</span> FastAPI <span class="text-[#A8A8A0] font-normal">·</span> REST APIs <span class="text-[#A8A8A0] font-normal">·</span> JWT <span class="text-[#A8A8A0] font-normal">·</span> Zod <span class="text-[#A8A8A0] font-normal">·</span> processamento assíncrono (BullMQ/Redis)
+            <span class="sm:col-span-8 text-sm sm:text-base text-[#EFE6D2] font-medium leading-relaxed">
+              Node.js <span class="text-[#ABA597] font-normal">·</span> Fastify <span class="text-[#ABA597] font-normal">·</span> FastAPI <span class="text-[#ABA597] font-normal">·</span> REST APIs <span class="text-[#ABA597] font-normal">·</span> JWT <span class="text-[#ABA597] font-normal">·</span> Zod <span class="text-[#ABA597] font-normal">·</span> processamento assíncrono (BullMQ/Redis)
             </span>
           </div>
 
           <!-- Linha 3: FRONT-END -->
           <div class="py-4 sm:py-5 grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-6 items-baseline">
-            <span class="sm:col-span-4 font-mono text-xs font-semibold tracking-wider text-[#B82E28] uppercase">
+            <span class="sm:col-span-4 font-mono text-xs font-semibold tracking-wider text-[var(--accent)] uppercase">
               FRONT-END
             </span>
-            <span class="sm:col-span-8 text-sm sm:text-base text-[#ECE6DB] font-medium leading-relaxed">
-              React <span class="text-[#A8A8A0] font-normal">·</span> Next.js <span class="text-[#A8A8A0] font-normal">·</span> Tailwind CSS <span class="text-[#A8A8A0] font-normal">·</span> shadcn/ui <span class="text-[#A8A8A0] font-normal">·</span> PWA <span class="text-[#A8A8A0] font-normal">·</span> design responsivo <span class="text-[#A8A8A0] font-normal">·</span> Figma
+            <span class="sm:col-span-8 text-sm sm:text-base text-[#EFE6D2] font-medium leading-relaxed">
+              React <span class="text-[#ABA597] font-normal">·</span> Next.js <span class="text-[#ABA597] font-normal">·</span> Tailwind CSS <span class="text-[#ABA597] font-normal">·</span> shadcn/ui <span class="text-[#ABA597] font-normal">·</span> PWA <span class="text-[#ABA597] font-normal">·</span> design responsivo <span class="text-[#ABA597] font-normal">·</span> Figma
             </span>
           </div>
 
           <!-- Linha 4: DADOS & IA -->
           <div class="py-4 sm:py-5 grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-6 items-baseline">
-            <span class="sm:col-span-4 font-mono text-xs font-semibold tracking-wider text-[#B82E28] uppercase">
+            <span class="sm:col-span-4 font-mono text-xs font-semibold tracking-wider text-[var(--accent)] uppercase">
               DADOS & IA
             </span>
-            <span class="sm:col-span-8 text-sm sm:text-base text-[#ECE6DB] font-medium leading-relaxed">
-              PostgreSQL <span class="text-[#A8A8A0] font-normal">·</span> Prisma <span class="text-[#A8A8A0] font-normal">·</span> pgvector (busca semântica) <span class="text-[#A8A8A0] font-normal">·</span> Redis <span class="text-[#A8A8A0] font-normal">·</span> DuckDB <span class="text-[#A8A8A0] font-normal">·</span> Google Gemini / LLMs <span class="text-[#A8A8A0] font-normal">·</span> YOLO <span class="text-[#A8A8A0] font-normal">·</span> OpenCV <span class="text-[#A8A8A0] font-normal">·</span> OpenVINO
+            <span class="sm:col-span-8 text-sm sm:text-base text-[#EFE6D2] font-medium leading-relaxed">
+              PostgreSQL <span class="text-[#ABA597] font-normal">·</span> Prisma <span class="text-[#ABA597] font-normal">·</span> pgvector (busca semântica) <span class="text-[#ABA597] font-normal">·</span> Redis <span class="text-[#ABA597] font-normal">·</span> DuckDB <span class="text-[#ABA597] font-normal">·</span> Google Gemini / LLMs <span class="text-[#ABA597] font-normal">·</span> YOLO <span class="text-[#ABA597] font-normal">·</span> OpenCV <span class="text-[#ABA597] font-normal">·</span> OpenVINO
             </span>
           </div>
 
           <!-- Linha 5: DEVOPS & FERRAMENTAS -->
           <div class="py-4 sm:py-5 grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-6 items-baseline">
-            <span class="sm:col-span-4 font-mono text-xs font-semibold tracking-wider text-[#B82E28] uppercase">
+            <span class="sm:col-span-4 font-mono text-xs font-semibold tracking-wider text-[var(--accent)] uppercase">
               DEVOPS & FERRAMENTAS
             </span>
-            <span class="sm:col-span-8 text-sm sm:text-base text-[#ECE6DB] font-medium leading-relaxed">
-              Git e GitHub <span class="text-[#A8A8A0] font-normal">·</span> Docker e Docker Compose <span class="text-[#A8A8A0] font-normal">·</span> Vercel <span class="text-[#A8A8A0] font-normal">·</span> Linux <span class="text-[#A8A8A0] font-normal">·</span> Vitest
+            <span class="sm:col-span-8 text-sm sm:text-base text-[#EFE6D2] font-medium leading-relaxed">
+              Git e GitHub <span class="text-[#ABA597] font-normal">·</span> Docker e Docker Compose <span class="text-[#ABA597] font-normal">·</span> Vercel <span class="text-[#ABA597] font-normal">·</span> Linux <span class="text-[#ABA597] font-normal">·</span> Vitest
             </span>
           </div>
 
           <!-- Linha 6: SEGURANÇA (FUNDAMENTOS) -->
           <div class="py-4 sm:py-5 grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-6 items-baseline">
-            <span class="sm:col-span-4 font-mono text-xs font-semibold tracking-wider text-[#B82E28] uppercase">
+            <span class="sm:col-span-4 font-mono text-xs font-semibold tracking-wider text-[var(--accent)] uppercase">
               SEGURANÇA (FUNDAMENTOS)
             </span>
-            <span class="sm:col-span-8 text-sm sm:text-base text-[#ECE6DB] font-medium leading-relaxed">
-              autenticação JWT <span class="text-[#A8A8A0] font-normal">·</span> controle de acesso por papéis (RBAC) <span class="text-[#A8A8A0] font-normal">·</span> validação de entrada <span class="text-[#A8A8A0] font-normal">·</span> gestão de segredos <span class="text-[#A8A8A0] font-normal">·</span> privacidade de dados (LGPD)
+            <span class="sm:col-span-8 text-sm sm:text-base text-[#EFE6D2] font-medium leading-relaxed">
+              autenticação JWT <span class="text-[#ABA597] font-normal">·</span> controle de acesso por papéis (RBAC) <span class="text-[#ABA597] font-normal">·</span> validação de entrada <span class="text-[#ABA597] font-normal">·</span> gestão de segredos <span class="text-[#ABA597] font-normal">·</span> privacidade de dados (LGPD)
             </span>
           </div>
 
           <!-- Linha 7: SUPORTE & HARDWARE -->
           <div class="py-4 sm:py-5 grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-6 items-baseline">
-            <span class="sm:col-span-4 font-mono text-xs font-semibold tracking-wider text-[#B82E28] uppercase">
+            <span class="sm:col-span-4 font-mono text-xs font-semibold tracking-wider text-[var(--accent)] uppercase">
               SUPORTE & HARDWARE
             </span>
-            <span class="sm:col-span-8 text-sm sm:text-base text-[#ECE6DB] font-medium leading-relaxed">
-              atendimento a usuários <span class="text-[#A8A8A0] font-normal">·</span> diagnóstico de problemas <span class="text-[#A8A8A0] font-normal">·</span> lógica digital e CIs 74HC <span class="text-[#A8A8A0] font-normal">·</span> protoboard <span class="text-[#A8A8A0] font-normal">·</span> Tinkercad <span class="text-[#A8A8A0] font-normal">·</span> sistemas embarcados
+            <span class="sm:col-span-8 text-sm sm:text-base text-[#EFE6D2] font-medium leading-relaxed">
+              atendimento a usuários <span class="text-[#ABA597] font-normal">·</span> diagnóstico de problemas <span class="text-[#ABA597] font-normal">·</span> lógica digital e CIs 74HC <span class="text-[#ABA597] font-normal">·</span> protoboard <span class="text-[#ABA597] font-normal">·</span> Tinkercad <span class="text-[#ABA597] font-normal">·</span> sistemas embarcados
             </span>
           </div>
 
         </div>
 
         <!-- Bloco Adicional: Experiência e Comunidade -->
-        <div class="mt-12 bg-white/[0.02] border border-[#ECE6DB]/10 p-6 sm:p-8">
+        <div class="mt-12 bg-white/[0.02] border border-[#EFE6D2]/10 p-6 sm:p-8">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-4">
-            <span class="font-mono text-xs tracking-widest text-[#B82E28] uppercase font-semibold">
+            <span class="font-mono text-xs tracking-widest text-[var(--accent)] uppercase font-semibold">
               EXPERIÊNCIA & COMUNIDADE DE T.I.
             </span>
-            <span class="font-mono text-xs text-[#A8A8A0]">
+            <span class="font-mono text-xs text-[#ABA597]">
               2026
             </span>
           </div>
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 text-xs text-[#A8A8A0] leading-relaxed">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 text-xs text-[#ABA597] leading-relaxed">
             <div>
-              <p class="text-sm font-bold text-[#ECE6DB] mb-0.5">Representante de Vendas — Multimarcas Consórcios</p>
-              <p class="font-mono text-[10px] tracking-wider text-[#A8A8A0]/80 uppercase mb-1">Mar – Jun/2026</p>
+              <p class="text-sm font-bold text-[#EFE6D2] mb-0.5">Representante de Vendas — Multimarcas Consórcios</p>
+              <p class="font-mono text-[10px] tracking-wider text-[#ABA597]/80 uppercase mb-1">Mar – Jun/2026</p>
               <p>Atendimento e negociação com clientes em ambiente orientado a metas, apoio à geração de leads com tráfego pago e redes sociais e automação de processos repetitivos do atendimento.</p>
             </div>
             <div>
-              <p class="text-sm font-bold text-[#ECE6DB] mb-0.5">Monitor — Reprograme-se (UNIFAN)</p>
-              <p class="font-mono text-[10px] tracking-wider text-[#A8A8A0]/80 uppercase mb-1">Set/2026 · +15h</p>
+              <p class="text-sm font-bold text-[#EFE6D2] mb-0.5">Monitor — Reprograme-se (UNIFAN)</p>
+              <p class="font-mono text-[10px] tracking-wider text-[#ABA597]/80 uppercase mb-1">Set/2026 · +15h</p>
               <p>Credenciamento e orientação de participantes e suporte direto a palestrantes e organizadores ao longo de toda a programação.</p>
             </div>
             <div>
-              <p class="text-sm font-bold text-[#ECE6DB] mb-0.5">Monitor — Esquenta DevOpsDay Feira de Santana</p>
-              <p class="font-mono text-[10px] tracking-wider text-[#A8A8A0]/80 uppercase mb-1">Ago/2026 · +15h</p>
+              <p class="text-sm font-bold text-[#EFE6D2] mb-0.5">Monitor — Esquenta DevOpsDay Feira de Santana</p>
+              <p class="font-mono text-[10px] tracking-wider text-[#ABA597]/80 uppercase mb-1">Ago/2026 · +15h</p>
               <p>Recepção e credenciamento do público, apoio à organização e a palestrantes e resolução ágil de demandas durante o evento da comunidade de tecnologia local.</p>
             </div>
           </div>
         </div>
 
         <!-- Bloco Adicional: Conquistas e Desafios -->
-        <div class="mt-6 bg-white/[0.02] border border-[#ECE6DB]/10 p-6 sm:p-8">
+        <div class="mt-6 bg-white/[0.02] border border-[#EFE6D2]/10 p-6 sm:p-8">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-4">
-            <span class="font-mono text-xs tracking-widest text-[#B82E28] uppercase font-semibold">
+            <span class="font-mono text-xs tracking-widest text-[var(--accent)] uppercase font-semibold">
               CONQUISTAS & DESAFIOS
             </span>
-            <span class="font-mono text-xs text-[#A8A8A0]">
+            <span class="font-mono text-xs text-[#ABA597]">
               HACKATHONS · COMPETIÇÕES
             </span>
           </div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 text-xs text-[#A8A8A0] leading-relaxed">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 text-xs text-[#ABA597] leading-relaxed">
             <div>
-              <p class="text-sm font-bold text-[#ECE6DB] mb-0.5">NASA Space Apps Challenge 2026 — Top 25</p>
-              <p class="font-mono text-[10px] tracking-wider text-[#A8A8A0]/80 uppercase mb-1">Nov/2026 · 21º lugar</p>
+              <p class="text-sm font-bold text-[#EFE6D2] mb-0.5">NASA Space Apps Challenge 2026 — Top 25</p>
+              <p class="font-mono text-[10px] tracking-wider text-[#ABA597]/80 uppercase mb-1">Nov/2026 · 21º lugar</p>
               <p>Com o FireCal Amazônia, calendário de queimadas a partir de dados da NASA. Certificado "Galactic Problem Solver".</p>
             </div>
             <div>
-              <p class="text-sm font-bold text-[#ECE6DB] mb-0.5">NAUFest #AIForImpact (JA Americas × HP)</p>
-              <p class="font-mono text-[10px] tracking-wider text-[#A8A8A0]/80 uppercase mb-1">Out/2026 · Challenge concluído</p>
+              <p class="text-sm font-bold text-[#EFE6D2] mb-0.5">NAUFest #AIForImpact (JA Americas × HP)</p>
+              <p class="font-mono text-[10px] tracking-wider text-[#ABA597]/80 uppercase mb-1">Out/2026 · Challenge concluído</p>
               <p>Solução baseada em IA para um problema real: o Proximity, guia de acesso a serviços públicos.</p>
             </div>
             <div>
-              <p class="text-sm font-bold text-[#ECE6DB] mb-0.5">Colosseum's Crypto World's Fair 2026</p>
-              <p class="font-mono text-[10px] tracking-wider text-[#A8A8A0]/80 uppercase mb-1">Out/2026 · Hackathon internacional</p>
+              <p class="text-sm font-bold text-[#EFE6D2] mb-0.5">Colosseum's Crypto World's Fair 2026</p>
+              <p class="font-mono text-[10px] tracking-wider text-[#ABA597]/80 uppercase mb-1">Out/2026 · Hackathon internacional</p>
               <p>Participação com o Seamoney, na frente de negócios e mercado do projeto.</p>
             </div>
             <div>
-              <p class="text-sm font-bold text-[#ECE6DB] mb-0.5">Nestlé Campus Challenge 2026</p>
-              <p class="font-mono text-[10px] tracking-wider text-[#A8A8A0]/80 uppercase mb-1">Em andamento · Equipe</p>
+              <p class="text-sm font-bold text-[#EFE6D2] mb-0.5">Nestlé Campus Challenge 2026</p>
+              <p class="font-mono text-[10px] tracking-wider text-[#ABA597]/80 uppercase mb-1">Em andamento · Equipe</p>
               <p>Proposta de ativação de produto e engajamento do público universitário.</p>
             </div>
             <div>
-              <p class="text-sm font-bold text-[#ECE6DB] mb-0.5">Sebrae Supernova</p>
-              <p class="font-mono text-[10px] tracking-wider text-[#A8A8A0]/80 uppercase mb-1">2026 · Trilha de empreendedorismo</p>
+              <p class="text-sm font-bold text-[#EFE6D2] mb-0.5">Sebrae Supernova</p>
+              <p class="font-mono text-[10px] tracking-wider text-[#ABA597]/80 uppercase mb-1">2026 · Trilha de empreendedorismo</p>
               <p>Pitch e Business Model Canvas da Liquini, startup de agenda com IA.</p>
             </div>
           </div>
@@ -699,31 +802,31 @@
     <section id="section-projetos" class="tab-section max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 w-full py-10 lg:py-16">
       
       <!-- Cabeçalho da Seção de Projetos -->
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8 border-b border-[#ECE6DB]/10 mb-8 sm:mb-12">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8 border-b border-[#EFE6D2]/10 mb-8 sm:mb-12">
         <div class="max-w-2xl">
-          <p class="font-mono text-xs font-semibold tracking-super-wide text-[#B82E28] uppercase mb-2">
+          <p class="font-mono text-xs font-semibold tracking-super-wide text-[var(--accent)] uppercase mb-2">
             02 / PROJETOS
           </p>
-          <h2 class="font-sans text-4xl sm:text-5xl font-extrabold tracking-tight text-[#ECE6DB] mb-3">
+          <h2 class="font-sans text-4xl sm:text-5xl font-extrabold tracking-tight text-[#EFE6D2] mb-3">
             Ideias em prática.
           </h2>
-          <p class="text-sm sm:text-base text-[#A8A8A0] leading-relaxed">
+          <p class="text-sm sm:text-base text-[#ABA597] leading-relaxed">
             Projetos que conectam desenvolvimento, dados e inteligência artificial a problemas concretos — com foco no aprendizado e na evolução constante.
           </p>
         </div>
 
-        <div class="text-left md:text-right border-l-2 md:border-l-0 md:border-r-2 border-[#B82E28] pl-4 md:pl-0 md:pr-4 py-1">
-          <span class="block font-mono text-[10px] tracking-widest text-[#A8A8A0] uppercase">
+        <div class="text-left md:text-right border-l-2 md:border-l-0 md:border-r-2 border-[var(--accent)] pl-4 md:pl-0 md:pr-4 py-1">
+          <span class="block font-mono text-[10px] tracking-widest text-[#ABA597] uppercase">
             EM DESTAQUE
           </span>
-          <span class="font-sans font-bold text-xl sm:text-2xl text-[#ECE6DB]">
+          <span class="font-sans font-bold text-xl sm:text-2xl text-[#EFE6D2]">
             07 projetos
           </span>
         </div>
       </div>
 
       <!-- Lista de Projetos (3 Linhas Horizontais com Divisórias Finas) -->
-      <div class="divide-y divide-[#ECE6DB]/10 border-b border-[#ECE6DB]/10">
+      <div class="divide-y divide-[#EFE6D2]/10 border-b border-[#EFE6D2]/10">
         
         <!-- ======================================== -->
         <!-- PROJETO 01: FIRECAL AMAZÔNIA             -->
@@ -732,63 +835,63 @@
 
           <!-- Número em Vermelho -->
           <div class="lg:col-span-1">
-            <span class="font-mono font-bold text-lg sm:text-xl text-[#B82E28]">
+            <span class="font-mono font-bold text-lg sm:text-xl text-[var(--accent)]">
               01
             </span>
           </div>
 
           <!-- Thumbnail Minimalista Abstrato em SVG (Calendário de focos de calor) -->
           <div class="lg:col-span-3">
-            <div class="w-full h-32 sm:h-36 bg-[#141718] border border-[#ECE6DB]/10 relative overflow-hidden flex items-center justify-center p-3">
+            <div class="w-full h-32 sm:h-36 bg-[#141718] border border-[#EFE6D2]/10 relative overflow-hidden flex items-center justify-center p-3">
               <svg class="w-full h-full" viewBox="0 0 200 100" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <!-- Grade de meses (calendário) com intensidade variável -->
-                <g fill="#ECE6DB">
+                <g fill="#EFE6D2">
                   <rect x="34" y="22" width="10" height="10" fill-opacity="0.08"/><rect x="47" y="22" width="10" height="10" fill-opacity="0.08"/><rect x="60" y="22" width="10" height="10" fill-opacity="0.12"/><rect x="73" y="22" width="10" height="10" fill-opacity="0.15"/><rect x="86" y="22" width="10" height="10" fill-opacity="0.2"/><rect x="99" y="22" width="10" height="10" fill-opacity="0.3"/><rect x="138" y="22" width="10" height="10" fill-opacity="0.25"/><rect x="151" y="22" width="10" height="10" fill-opacity="0.12"/><rect x="164" y="22" width="10" height="10" fill-opacity="0.08"/>
                   <rect x="34" y="37" width="10" height="10" fill-opacity="0.06"/><rect x="47" y="37" width="10" height="10" fill-opacity="0.1"/><rect x="60" y="37" width="10" height="10" fill-opacity="0.1"/><rect x="73" y="37" width="10" height="10" fill-opacity="0.18"/><rect x="86" y="37" width="10" height="10" fill-opacity="0.28"/><rect x="138" y="37" width="10" height="10" fill-opacity="0.3"/><rect x="151" y="37" width="10" height="10" fill-opacity="0.15"/><rect x="164" y="37" width="10" height="10" fill-opacity="0.06"/>
                   <rect x="34" y="52" width="10" height="10" fill-opacity="0.08"/><rect x="47" y="52" width="10" height="10" fill-opacity="0.08"/><rect x="60" y="52" width="10" height="10" fill-opacity="0.14"/><rect x="73" y="52" width="10" height="10" fill-opacity="0.2"/><rect x="151" y="52" width="10" height="10" fill-opacity="0.2"/><rect x="164" y="52" width="10" height="10" fill-opacity="0.1"/>
                 </g>
                 <!-- Pico da temporada de queimadas em vermelho -->
-                <rect x="112" y="22" width="10" height="10" fill="#B82E28"/><rect x="125" y="22" width="10" height="10" fill="#B82E28" fill-opacity="0.7"/>
-                <rect x="99" y="37" width="10" height="10" fill="#B82E28" fill-opacity="0.6"/><rect x="112" y="37" width="10" height="10" fill="#B82E28"/><rect x="125" y="37" width="10" height="10" fill="#B82E28"/>
-                <rect x="86" y="52" width="10" height="10" fill="#B82E28" fill-opacity="0.4"/><rect x="99" y="52" width="10" height="10" fill="#B82E28" fill-opacity="0.8"/><rect x="112" y="52" width="10" height="10" fill="#B82E28"/><rect x="125" y="52" width="10" height="10" fill="#B82E28" fill-opacity="0.8"/><rect x="138" y="52" width="10" height="10" fill="#B82E28" fill-opacity="0.5"/>
+                <rect x="112" y="22" width="10" height="10" fill="#D7262E"/><rect x="125" y="22" width="10" height="10" fill="#D7262E" fill-opacity="0.7"/>
+                <rect x="99" y="37" width="10" height="10" fill="#D7262E" fill-opacity="0.6"/><rect x="112" y="37" width="10" height="10" fill="#D7262E"/><rect x="125" y="37" width="10" height="10" fill="#D7262E"/>
+                <rect x="86" y="52" width="10" height="10" fill="#D7262E" fill-opacity="0.4"/><rect x="99" y="52" width="10" height="10" fill="#D7262E" fill-opacity="0.8"/><rect x="112" y="52" width="10" height="10" fill="#D7262E"/><rect x="125" y="52" width="10" height="10" fill="#D7262E" fill-opacity="0.8"/><rect x="138" y="52" width="10" height="10" fill="#D7262E" fill-opacity="0.5"/>
                 <!-- Linha do tempo -->
-                <line x1="34" y1="74" x2="174" y2="74" stroke="#ECE6DB" stroke-opacity="0.2" stroke-width="1"/>
-                <circle cx="118" cy="74" r="3" fill="#B82E28"/>
+                <line x1="34" y1="74" x2="174" y2="74" stroke="#EFE6D2" stroke-opacity="0.2" stroke-width="1"/>
+                <circle cx="118" cy="74" r="3" fill="#D7262E"/>
               </svg>
-              <span class="absolute bottom-1.5 left-2 font-mono text-[9px] text-[#A8A8A0]/60 tracking-wider">FC / NASA FIRMS</span>
+              <span class="absolute bottom-1.5 left-2 font-mono text-[9px] text-[#ABA597]/60 tracking-wider">FC / NASA FIRMS</span>
             </div>
           </div>
 
           <!-- Conteúdo Central: Título, Badge, Descrição e Tags -->
           <div class="lg:col-span-6 space-y-3">
             <div class="flex flex-wrap items-center gap-3">
-              <h3 class="font-sans font-bold text-xl sm:text-2xl text-[#ECE6DB] tracking-tight">
+              <h3 class="font-sans font-bold text-xl sm:text-2xl text-[#EFE6D2] tracking-tight">
                 FIRECAL AMAZÔNIA
               </h3>
-              <span class="inline-block border border-[#B82E28] px-2.5 py-0.5 text-[10px] font-mono tracking-wider text-[#B82E28] uppercase font-semibold">
+              <span class="inline-block border border-[var(--accent)] px-2.5 py-0.5 text-[10px] font-mono tracking-wider text-[var(--accent)] uppercase font-semibold">
                 NASA SPACE APPS · TOP 25
               </span>
             </div>
 
-            <p class="text-xs sm:text-sm text-[#A8A8A0] leading-relaxed">
+            <p class="text-xs sm:text-sm text-[#ABA597] leading-relaxed">
               Calendário de queimadas da Amazônia Legal com mais de 20 anos de focos de calor da NASA FIRMS (MODIS e VIIRS) harmonizados em uma escala única: 13,4 milhões de focos, correlação mensal de 0,99 após a harmonização e monitor web com mapa, linha do tempo e anomalias. 21º lugar no NASA Space Apps Challenge 2026, em equipe.
             </p>
 
             <!-- Tags -->
             <div class="flex flex-wrap gap-2 pt-1">
-              <span class="px-3 py-1 rounded-full border border-[#ECE6DB]/15 text-xs font-mono text-[#ECE6DB]/90 bg-white/[0.02]">
+              <span class="px-3 py-1 rounded-full border border-[#EFE6D2]/15 text-xs font-mono text-[#EFE6D2]/90 bg-white/[0.02]">
                 Python
               </span>
-              <span class="px-3 py-1 rounded-full border border-[#ECE6DB]/15 text-xs font-mono text-[#ECE6DB]/90 bg-white/[0.02]">
+              <span class="px-3 py-1 rounded-full border border-[#EFE6D2]/15 text-xs font-mono text-[#EFE6D2]/90 bg-white/[0.02]">
                 FastAPI
               </span>
-              <span class="px-3 py-1 rounded-full border border-[#ECE6DB]/15 text-xs font-mono text-[#ECE6DB]/90 bg-white/[0.02]">
+              <span class="px-3 py-1 rounded-full border border-[#EFE6D2]/15 text-xs font-mono text-[#EFE6D2]/90 bg-white/[0.02]">
                 DuckDB
               </span>
-              <span class="px-3 py-1 rounded-full border border-[#ECE6DB]/15 text-xs font-mono text-[#ECE6DB]/90 bg-white/[0.02]">
+              <span class="px-3 py-1 rounded-full border border-[#EFE6D2]/15 text-xs font-mono text-[#EFE6D2]/90 bg-white/[0.02]">
                 React
               </span>
-              <span class="px-3 py-1 rounded-full border border-[#ECE6DB]/15 text-xs font-mono text-[#ECE6DB]/90 bg-white/[0.02]">
+              <span class="px-3 py-1 rounded-full border border-[#EFE6D2]/15 text-xs font-mono text-[#EFE6D2]/90 bg-white/[0.02]">
                 MapLibre GL
               </span>
             </div>
@@ -796,15 +899,15 @@
 
           <!-- Links: Código e Estudo à Direita -->
           <div class="lg:col-span-2 flex flex-row flex-wrap lg:flex-col items-start lg:items-end gap-x-6 gap-y-3">
-            <a href="https://github.com/Bernardoliveira88/nasa-burning-calendar" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-mono font-medium tracking-wider text-[#A8A8A0] hover:text-[#B82E28] transition-all">
+            <a href="https://github.com/Bernardoliveira88/nasa-burning-calendar" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-mono font-medium tracking-wider text-[#ABA597] hover:text-[var(--accent)] transition-all">
               <span>CÓDIGO</span>
             </a>
             <button
               onclick="openProjectModal('firecal')"
-              class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-mono font-medium tracking-wider text-[#ECE6DB] hover:text-[#B82E28] transition-all group/btn focus:outline-none"
+              class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-mono font-medium tracking-wider text-[#EFE6D2] hover:text-[var(--accent)] transition-all group/btn focus:outline-none"
             >
               <span>VER ESTUDO</span>
-              <span class="group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5 transition-transform text-[#B82E28]">↗</span>
+              <span class="group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5 transition-transform text-[var(--accent)]">↗</span>
             </button>
           </div>
 
@@ -817,61 +920,61 @@
 
           <!-- Número em Vermelho -->
           <div class="lg:col-span-1">
-            <span class="font-mono font-bold text-lg sm:text-xl text-[#B82E28]">
+            <span class="font-mono font-bold text-lg sm:text-xl text-[var(--accent)]">
               02
             </span>
           </div>
 
           <!-- Thumbnail Minimalista Abstrato em SVG (Caixas de detecção) -->
           <div class="lg:col-span-3">
-            <div class="w-full h-32 sm:h-36 bg-[#141718] border border-[#ECE6DB]/10 relative overflow-hidden flex items-center justify-center p-3">
+            <div class="w-full h-32 sm:h-36 bg-[#141718] border border-[#EFE6D2]/10 relative overflow-hidden flex items-center justify-center p-3">
               <svg class="w-full h-full" viewBox="0 0 200 100" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <!-- Silhueta abstrata -->
-                <circle cx="100" cy="36" r="10" stroke="#ECE6DB" stroke-opacity="0.35" stroke-width="1.5"/>
-                <path d="M80,84 L84,58 Q100,50 116,58 L120,84" stroke="#ECE6DB" stroke-opacity="0.35" stroke-width="1.5"/>
+                <circle cx="100" cy="36" r="10" stroke="#EFE6D2" stroke-opacity="0.35" stroke-width="1.5"/>
+                <path d="M80,84 L84,58 Q100,50 116,58 L120,84" stroke="#EFE6D2" stroke-opacity="0.35" stroke-width="1.5"/>
                 <!-- Capacete detectado -->
-                <path d="M88,32 Q100,16 112,32 Z" fill="#ECE6DB" fill-opacity="0.5"/>
-                <rect x="84" y="14" width="32" height="22" stroke="#ECE6DB" stroke-opacity="0.7" stroke-width="1" stroke-dasharray="3 2"/>
+                <path d="M88,32 Q100,16 112,32 Z" fill="#EFE6D2" fill-opacity="0.5"/>
+                <rect x="84" y="14" width="32" height="22" stroke="#EFE6D2" stroke-opacity="0.7" stroke-width="1" stroke-dasharray="3 2"/>
                 <!-- Ausência de colete: caixa de alerta em vermelho -->
-                <rect x="78" y="54" width="44" height="32" stroke="#B82E28" stroke-width="2"/>
-                <rect x="78" y="46" width="22" height="8" fill="#B82E28"/>
+                <rect x="78" y="54" width="44" height="32" stroke="#D7262E" stroke-width="2"/>
+                <rect x="78" y="46" width="22" height="8" fill="#D7262E"/>
                 <!-- Linha do tempo de alertas -->
-                <line x1="140" y1="30" x2="180" y2="30" stroke="#ECE6DB" stroke-opacity="0.15" stroke-width="6"/>
-                <line x1="152" y1="30" x2="172" y2="30" stroke="#B82E28" stroke-width="6"/>
-                <line x1="140" y1="46" x2="180" y2="46" stroke="#ECE6DB" stroke-opacity="0.12" stroke-width="1"/>
-                <line x1="140" y1="56" x2="168" y2="56" stroke="#ECE6DB" stroke-opacity="0.12" stroke-width="1"/>
+                <line x1="140" y1="30" x2="180" y2="30" stroke="#EFE6D2" stroke-opacity="0.15" stroke-width="6"/>
+                <line x1="152" y1="30" x2="172" y2="30" stroke="#D7262E" stroke-width="6"/>
+                <line x1="140" y1="46" x2="180" y2="46" stroke="#EFE6D2" stroke-opacity="0.12" stroke-width="1"/>
+                <line x1="140" y1="56" x2="168" y2="56" stroke="#EFE6D2" stroke-opacity="0.12" stroke-width="1"/>
               </svg>
-              <span class="absolute bottom-1.5 left-2 font-mono text-[9px] text-[#A8A8A0]/60 tracking-wider">EPI / COMPUTER VISION</span>
+              <span class="absolute bottom-1.5 left-2 font-mono text-[9px] text-[#ABA597]/60 tracking-wider">EPI / COMPUTER VISION</span>
             </div>
           </div>
 
           <!-- Conteúdo Central: Título, Badge, Descrição e Tags -->
           <div class="lg:col-span-6 space-y-3">
             <div class="flex flex-wrap items-center gap-3">
-              <h3 class="font-sans font-bold text-xl sm:text-2xl text-[#ECE6DB] tracking-tight">
+              <h3 class="font-sans font-bold text-xl sm:text-2xl text-[#EFE6D2] tracking-tight">
                 MONITORAMENTO DE EPI
               </h3>
-              <span class="inline-block border border-[#B82E28] px-2.5 py-0.5 text-[10px] font-mono tracking-wider text-[#B82E28] uppercase font-semibold">
+              <span class="inline-block border border-[var(--accent)] px-2.5 py-0.5 text-[10px] font-mono tracking-wider text-[var(--accent)] uppercase font-semibold">
                 PESQUISA · ARTIGO ACADÊMICO
               </span>
             </div>
 
-            <p class="text-xs sm:text-sm text-[#A8A8A0] leading-relaxed">
+            <p class="text-xs sm:text-sm text-[#ABA597] leading-relaxed">
               Protótipo de visão computacional que detecta presença e ausência de EPIs (capacete, colete, luvas, botas e óculos) em vídeo ao vivo e registra não conformidades em painel web, sem reconhecimento facial nem envio à nuvem (LGPD). Melhor modelo com 0,91 de precisão; pesquisa em equipe na UNIFAN, apresentada em banner e artigo.
             </p>
 
             <!-- Tags -->
             <div class="flex flex-wrap gap-2 pt-1">
-              <span class="px-3 py-1 rounded-full border border-[#ECE6DB]/15 text-xs font-mono text-[#ECE6DB]/90 bg-white/[0.02]">
+              <span class="px-3 py-1 rounded-full border border-[#EFE6D2]/15 text-xs font-mono text-[#EFE6D2]/90 bg-white/[0.02]">
                 Python
               </span>
-              <span class="px-3 py-1 rounded-full border border-[#ECE6DB]/15 text-xs font-mono text-[#ECE6DB]/90 bg-white/[0.02]">
+              <span class="px-3 py-1 rounded-full border border-[#EFE6D2]/15 text-xs font-mono text-[#EFE6D2]/90 bg-white/[0.02]">
                 YOLO
               </span>
-              <span class="px-3 py-1 rounded-full border border-[#ECE6DB]/15 text-xs font-mono text-[#ECE6DB]/90 bg-white/[0.02]">
+              <span class="px-3 py-1 rounded-full border border-[#EFE6D2]/15 text-xs font-mono text-[#EFE6D2]/90 bg-white/[0.02]">
                 OpenCV
               </span>
-              <span class="px-3 py-1 rounded-full border border-[#ECE6DB]/15 text-xs font-mono text-[#ECE6DB]/90 bg-white/[0.02]">
+              <span class="px-3 py-1 rounded-full border border-[#EFE6D2]/15 text-xs font-mono text-[#EFE6D2]/90 bg-white/[0.02]">
                 OpenVINO
               </span>
             </div>
@@ -881,10 +984,10 @@
           <div class="lg:col-span-2 flex flex-row flex-wrap lg:flex-col items-start lg:items-end gap-x-6 gap-y-3">
             <button
               onclick="openProjectModal('epi')"
-              class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-mono font-medium tracking-wider text-[#ECE6DB] hover:text-[#B82E28] transition-all group/btn focus:outline-none"
+              class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-mono font-medium tracking-wider text-[#EFE6D2] hover:text-[var(--accent)] transition-all group/btn focus:outline-none"
             >
               <span>VER ESTUDO</span>
-              <span class="group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5 transition-transform text-[#B82E28]">↗</span>
+              <span class="group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5 transition-transform text-[var(--accent)]">↗</span>
             </button>
           </div>
 
@@ -897,61 +1000,61 @@
           
           <!-- Número em Vermelho -->
           <div class="lg:col-span-1">
-            <span class="font-mono font-bold text-lg sm:text-xl text-[#B82E28]">
+            <span class="font-mono font-bold text-lg sm:text-xl text-[var(--accent)]">
               03
             </span>
           </div>
 
           <!-- Thumbnail Minimalista Abstrato em SVG (Line/Route Graph) -->
           <div class="lg:col-span-3">
-            <div class="w-full h-32 sm:h-36 bg-[#141718] border border-[#ECE6DB]/10 relative overflow-hidden flex items-center justify-center p-3">
+            <div class="w-full h-32 sm:h-36 bg-[#141718] border border-[#EFE6D2]/10 relative overflow-hidden flex items-center justify-center p-3">
               <svg class="w-full h-full" viewBox="0 0 200 100" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <!-- Linhas sutis de grid horizontal -->
-                <line x1="0" y1="25" x2="200" y2="25" stroke="#ECE6DB" stroke-opacity="0.06" stroke-dasharray="2 3"/>
-                <line x1="0" y1="50" x2="200" y2="50" stroke="#ECE6DB" stroke-opacity="0.06" stroke-dasharray="2 3"/>
-                <line x1="0" y1="75" x2="200" y2="75" stroke="#ECE6DB" stroke-opacity="0.06" stroke-dasharray="2 3"/>
+                <line x1="0" y1="25" x2="200" y2="25" stroke="#EFE6D2" stroke-opacity="0.06" stroke-dasharray="2 3"/>
+                <line x1="0" y1="50" x2="200" y2="50" stroke="#EFE6D2" stroke-opacity="0.06" stroke-dasharray="2 3"/>
+                <line x1="0" y1="75" x2="200" y2="75" stroke="#EFE6D2" stroke-opacity="0.06" stroke-dasharray="2 3"/>
                 
                 <!-- Rota / Polilinha Conectada -->
-                <polyline points="20,70 65,48 100,72 150,22 185,26" stroke="#ECE6DB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <polyline points="20,70 65,48 100,72 150,22 185,26" stroke="#EFE6D2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
                 
                 <!-- Nós com Destaque em Vermelho e Marfim -->
-                <circle cx="20" cy="70" r="4" fill="#B82E28"/>
-                <circle cx="65" cy="48" r="3.5" fill="#ECE6DB"/>
-                <circle cx="100" cy="72" r="3.5" fill="#ECE6DB"/>
-                <circle cx="150" cy="22" r="4.5" fill="#ECE6DB"/>
-                <circle cx="185" cy="26" r="4" fill="#B82E28"/>
+                <circle cx="20" cy="70" r="4" fill="#D7262E"/>
+                <circle cx="65" cy="48" r="3.5" fill="#EFE6D2"/>
+                <circle cx="100" cy="72" r="3.5" fill="#EFE6D2"/>
+                <circle cx="150" cy="22" r="4.5" fill="#EFE6D2"/>
+                <circle cx="185" cy="26" r="4" fill="#D7262E"/>
               </svg>
-              <span class="absolute bottom-1.5 left-2 font-mono text-[9px] text-[#A8A8A0]/60 tracking-wider">PX / AI FOR IMPACT</span>
+              <span class="absolute bottom-1.5 left-2 font-mono text-[9px] text-[#ABA597]/60 tracking-wider">PX / AI FOR IMPACT</span>
             </div>
           </div>
 
           <!-- Conteúdo Central: Título, Badge, Descrição e Tags -->
           <div class="lg:col-span-6 space-y-3">
             <div class="flex flex-wrap items-center gap-3">
-              <h3 class="font-sans font-bold text-xl sm:text-2xl text-[#ECE6DB] tracking-tight">
+              <h3 class="font-sans font-bold text-xl sm:text-2xl text-[#EFE6D2] tracking-tight">
                 PROXIMITY
               </h3>
-              <span class="inline-block border border-[#B82E28] px-2.5 py-0.5 text-[10px] font-mono tracking-wider text-[#B82E28] uppercase font-semibold">
+              <span class="inline-block border border-[var(--accent)] px-2.5 py-0.5 text-[10px] font-mono tracking-wider text-[var(--accent)] uppercase font-semibold">
                 PROTÓTIPO · INDIVIDUAL
               </span>
             </div>
 
-            <p class="text-xs sm:text-sm text-[#A8A8A0] leading-relaxed">
+            <p class="text-xs sm:text-sm text-[#ABA597] leading-relaxed">
               Guia que interpreta a necessidade do cidadão em linguagem natural e organiza o passo a passo para acessar serviços públicos, com base em fontes oficiais. MVP com cobertura inicial de saúde e assistência social; ainda precisa de validação e testes com usuários.
             </p>
 
             <!-- Tags (pills com borda fina arredondada) -->
             <div class="flex flex-wrap gap-2 pt-1">
-              <span class="px-3 py-1 rounded-full border border-[#ECE6DB]/15 text-xs font-mono text-[#ECE6DB]/90 bg-white/[0.02]">
+              <span class="px-3 py-1 rounded-full border border-[#EFE6D2]/15 text-xs font-mono text-[#EFE6D2]/90 bg-white/[0.02]">
                 React
               </span>
-              <span class="px-3 py-1 rounded-full border border-[#ECE6DB]/15 text-xs font-mono text-[#ECE6DB]/90 bg-white/[0.02]">
+              <span class="px-3 py-1 rounded-full border border-[#EFE6D2]/15 text-xs font-mono text-[#EFE6D2]/90 bg-white/[0.02]">
                 TanStack Start
               </span>
-              <span class="px-3 py-1 rounded-full border border-[#ECE6DB]/15 text-xs font-mono text-[#ECE6DB]/90 bg-white/[0.02]">
+              <span class="px-3 py-1 rounded-full border border-[#EFE6D2]/15 text-xs font-mono text-[#EFE6D2]/90 bg-white/[0.02]">
                 Gemini
               </span>
-              <span class="px-3 py-1 rounded-full border border-[#ECE6DB]/15 text-xs font-mono text-[#ECE6DB]/90 bg-white/[0.02]">
+              <span class="px-3 py-1 rounded-full border border-[#EFE6D2]/15 text-xs font-mono text-[#EFE6D2]/90 bg-white/[0.02]">
                 APIs públicas
               </span>
             </div>
@@ -959,19 +1062,19 @@
 
           <!-- Links: Demo, Código e Estudo à Direita -->
           <div class="lg:col-span-2 flex flex-row flex-wrap lg:flex-col items-start lg:items-end gap-x-6 gap-y-3">
-            <a href="https://proximity-bernardo.vercel.app" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-mono font-medium tracking-wider text-[#ECE6DB] hover:text-[#B82E28] transition-all group/btn">
+            <a href="https://proximity-bernardo.vercel.app" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-mono font-medium tracking-wider text-[#EFE6D2] hover:text-[var(--accent)] transition-all group/btn">
               <span>VER ONLINE</span>
-              <span class="group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5 transition-transform text-[#B82E28]">↗</span>
+              <span class="group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5 transition-transform text-[var(--accent)]">↗</span>
             </a>
-            <a href="https://github.com/Bernardoliveira88/Proximity" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-mono font-medium tracking-wider text-[#A8A8A0] hover:text-[#B82E28] transition-all">
+            <a href="https://github.com/Bernardoliveira88/Proximity" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-mono font-medium tracking-wider text-[#ABA597] hover:text-[var(--accent)] transition-all">
               <span>CÓDIGO</span>
             </a>
             <button
               onclick="openProjectModal('proximity')"
-              class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-mono font-medium tracking-wider text-[#ECE6DB] hover:text-[#B82E28] transition-all group/btn focus:outline-none"
+              class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-mono font-medium tracking-wider text-[#EFE6D2] hover:text-[var(--accent)] transition-all group/btn focus:outline-none"
             >
               <span>VER ESTUDO</span>
-              <span class="group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5 transition-transform text-[#B82E28]">↗</span>
+              <span class="group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5 transition-transform text-[var(--accent)]">↗</span>
             </button>
           </div>
 
@@ -984,61 +1087,61 @@
           
           <!-- Número em Vermelho -->
           <div class="lg:col-span-1">
-            <span class="font-mono font-bold text-lg sm:text-xl text-[#B82E28]">
+            <span class="font-mono font-bold text-lg sm:text-xl text-[var(--accent)]">
               04
             </span>
           </div>
 
           <!-- Thumbnail Minimalista Abstrato em SVG (Hospital Red Cross & ECG Box) -->
           <div class="lg:col-span-3">
-            <div class="w-full h-32 sm:h-36 bg-[#141718] border border-[#ECE6DB]/10 relative overflow-hidden flex items-center justify-center p-3">
+            <div class="w-full h-32 sm:h-36 bg-[#141718] border border-[#EFE6D2]/10 relative overflow-hidden flex items-center justify-center p-3">
               <svg class="w-full h-full" viewBox="0 0 200 100" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <!-- Linha sutil de ECG no fundo -->
-                <path d="M0,50 L70,50 L77,35 L85,65 L92,42 L98,54 L105,50 L200,50" stroke="#ECE6DB" stroke-opacity="0.08" stroke-width="1.5"/>
+                <path d="M0,50 L70,50 L77,35 L85,65 L92,42 L98,54 L105,50 L200,50" stroke="#EFE6D2" stroke-opacity="0.08" stroke-width="1.5"/>
                 
                 <!-- Caixa de foco retangular -->
-                <rect x="75" y="20" width="50" height="60" stroke="#ECE6DB" stroke-opacity="0.3" stroke-width="1"/>
+                <rect x="75" y="20" width="50" height="60" stroke="#EFE6D2" stroke-opacity="0.3" stroke-width="1"/>
                 
                 <!-- Cruz Médica em Vermelho Drama -->
-                <path d="M100,32 L100,68 M82,50 L118,50" stroke="#B82E28" stroke-width="4.5" stroke-linecap="square"/>
+                <path d="M100,32 L100,68 M82,50 L118,50" stroke="#D7262E" stroke-width="4.5" stroke-linecap="square"/>
               </svg>
-              <span class="absolute bottom-1.5 left-2 font-mono text-[9px] text-[#A8A8A0]/60 tracking-wider">HT / CLINICAL BACKEND</span>
+              <span class="absolute bottom-1.5 left-2 font-mono text-[9px] text-[#ABA597]/60 tracking-wider">HT / CLINICAL BACKEND</span>
             </div>
           </div>
 
           <!-- Conteúdo Central: Título, Subtítulo, Descrição e Tags -->
           <div class="lg:col-span-6 space-y-3">
             <div>
-              <h3 class="font-sans font-bold text-xl sm:text-2xl text-[#ECE6DB] tracking-tight">
+              <h3 class="font-sans font-bold text-xl sm:text-2xl text-[#EFE6D2] tracking-tight">
                 HEALTHTECH
               </h3>
-              <p class="font-sans text-xs sm:text-sm text-[#A8A8A0] font-medium mt-0.5">
+              <p class="font-sans text-xs sm:text-sm text-[#ABA597] font-medium mt-0.5">
                 RoundLog — plataforma de gestão clínica
               </p>
             </div>
 
-            <p class="text-xs sm:text-sm text-[#A8A8A0] leading-relaxed">
+            <p class="text-xs sm:text-sm text-[#ABA597] leading-relaxed">
               API e painel web para gestão clínica hospitalar: visitas médicas com áudio processado por IA, prontuários, dashboard de enfermagem, passagens de plantão, portal para familiares e análises operacionais. Projeto em equipe, com demo navegável em dados fictícios.
             </p>
 
             <!-- Tags -->
             <div class="flex flex-wrap gap-2 pt-1">
-              <span class="px-3 py-1 rounded-full border border-[#ECE6DB]/15 text-xs font-mono text-[#ECE6DB]/90 bg-white/[0.02]">
+              <span class="px-3 py-1 rounded-full border border-[#EFE6D2]/15 text-xs font-mono text-[#EFE6D2]/90 bg-white/[0.02]">
                 Node.js
               </span>
-              <span class="px-3 py-1 rounded-full border border-[#ECE6DB]/15 text-xs font-mono text-[#ECE6DB]/90 bg-white/[0.02]">
+              <span class="px-3 py-1 rounded-full border border-[#EFE6D2]/15 text-xs font-mono text-[#EFE6D2]/90 bg-white/[0.02]">
                 Next.js
               </span>
-              <span class="px-3 py-1 rounded-full border border-[#ECE6DB]/15 text-xs font-mono text-[#ECE6DB]/90 bg-white/[0.02]">
+              <span class="px-3 py-1 rounded-full border border-[#EFE6D2]/15 text-xs font-mono text-[#EFE6D2]/90 bg-white/[0.02]">
                 TypeScript
               </span>
-              <span class="px-3 py-1 rounded-full border border-[#ECE6DB]/15 text-xs font-mono text-[#ECE6DB]/90 bg-white/[0.02]">
+              <span class="px-3 py-1 rounded-full border border-[#EFE6D2]/15 text-xs font-mono text-[#EFE6D2]/90 bg-white/[0.02]">
                 PostgreSQL
               </span>
-              <span class="px-3 py-1 rounded-full border border-[#ECE6DB]/15 text-xs font-mono text-[#ECE6DB]/90 bg-white/[0.02]">
+              <span class="px-3 py-1 rounded-full border border-[#EFE6D2]/15 text-xs font-mono text-[#EFE6D2]/90 bg-white/[0.02]">
                 Redis
               </span>
-              <span class="px-3 py-1 rounded-full border border-[#ECE6DB]/15 text-xs font-mono text-[#ECE6DB]/90 bg-white/[0.02]">
+              <span class="px-3 py-1 rounded-full border border-[#EFE6D2]/15 text-xs font-mono text-[#EFE6D2]/90 bg-white/[0.02]">
                 BullMQ
               </span>
             </div>
@@ -1046,22 +1149,22 @@
 
           <!-- Links: Demo, Código e Estudo à Direita -->
           <div class="lg:col-span-2 flex flex-row flex-wrap lg:flex-col items-start lg:items-end gap-x-6 gap-y-3">
-            <a href="https://healthtech-bernardo.vercel.app" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-mono font-medium tracking-wider text-[#ECE6DB] hover:text-[#B82E28] transition-all group/btn">
+            <a href="https://healthtech-bernardo.vercel.app" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-mono font-medium tracking-wider text-[#EFE6D2] hover:text-[var(--accent)] transition-all group/btn">
               <span>VER ONLINE</span>
-              <span class="group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5 transition-transform text-[#B82E28]">↗</span>
+              <span class="group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5 transition-transform text-[var(--accent)]">↗</span>
             </a>
-            <a href="https://github.com/Bernardoliveira88/Healthtech-api" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-mono font-medium tracking-wider text-[#A8A8A0] hover:text-[#B82E28] transition-all">
+            <a href="https://github.com/Bernardoliveira88/Healthtech-api" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-mono font-medium tracking-wider text-[#ABA597] hover:text-[var(--accent)] transition-all">
               <span>CÓDIGO API</span>
             </a>
-            <a href="https://github.com/Bernardoliveira88/Healthtech-web" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-mono font-medium tracking-wider text-[#A8A8A0] hover:text-[#B82E28] transition-all">
+            <a href="https://github.com/Bernardoliveira88/Healthtech-web" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-mono font-medium tracking-wider text-[#ABA597] hover:text-[var(--accent)] transition-all">
               <span>CÓDIGO WEB</span>
             </a>
             <button
               onclick="openProjectModal('healthtech')"
-              class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-mono font-medium tracking-wider text-[#ECE6DB] hover:text-[#B82E28] transition-all group/btn focus:outline-none"
+              class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-mono font-medium tracking-wider text-[#EFE6D2] hover:text-[var(--accent)] transition-all group/btn focus:outline-none"
             >
               <span>VER ESTUDO</span>
-              <span class="group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5 transition-transform text-[#B82E28]">↗</span>
+              <span class="group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5 transition-transform text-[var(--accent)]">↗</span>
             </button>
           </div>
 
@@ -1074,59 +1177,59 @@
           
           <!-- Número em Vermelho -->
           <div class="lg:col-span-1">
-            <span class="font-mono font-bold text-lg sm:text-xl text-[#B82E28]">
+            <span class="font-mono font-bold text-lg sm:text-xl text-[var(--accent)]">
               05
             </span>
           </div>
 
           <!-- Thumbnail Minimalista Abstrato em SVG (Contract Lines & Slanted Red Cut) -->
           <div class="lg:col-span-3">
-            <div class="w-full h-32 sm:h-36 bg-[#141718] border border-[#ECE6DB]/10 relative overflow-hidden flex items-center justify-center p-3">
+            <div class="w-full h-32 sm:h-36 bg-[#141718] border border-[#EFE6D2]/10 relative overflow-hidden flex items-center justify-center p-3">
               <svg class="w-full h-full" viewBox="0 0 200 100" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <!-- Linhas Horizontais representando o Contrato -->
-                <line x1="30" y1="25" x2="150" y2="25" stroke="#ECE6DB" stroke-opacity="0.35" stroke-width="2"/>
-                <line x1="30" y1="38" x2="165" y2="38" stroke="#ECE6DB" stroke-opacity="0.25" stroke-width="2"/>
-                <line x1="30" y1="51" x2="140" y2="51" stroke="#ECE6DB" stroke-opacity="0.3" stroke-width="2"/>
-                <line x1="30" y1="64" x2="158" y2="64" stroke="#ECE6DB" stroke-opacity="0.2" stroke-width="2"/>
-                <line x1="30" y1="77" x2="120" y2="77" stroke="#ECE6DB" stroke-opacity="0.3" stroke-width="2"/>
+                <line x1="30" y1="25" x2="150" y2="25" stroke="#EFE6D2" stroke-opacity="0.35" stroke-width="2"/>
+                <line x1="30" y1="38" x2="165" y2="38" stroke="#EFE6D2" stroke-opacity="0.25" stroke-width="2"/>
+                <line x1="30" y1="51" x2="140" y2="51" stroke="#EFE6D2" stroke-opacity="0.3" stroke-width="2"/>
+                <line x1="30" y1="64" x2="158" y2="64" stroke="#EFE6D2" stroke-opacity="0.2" stroke-width="2"/>
+                <line x1="30" y1="77" x2="120" y2="77" stroke="#EFE6D2" stroke-opacity="0.3" stroke-width="2"/>
                 
                 <!-- Linha Dramática Vermelha Inclinada Cruzando as Cláusulas -->
-                <line x1="145" y1="18" x2="175" y2="84" stroke="#B82E28" stroke-width="3.5" stroke-linecap="round"/>
+                <line x1="145" y1="18" x2="175" y2="84" stroke="#D7262E" stroke-width="3.5" stroke-linecap="round"/>
               </svg>
-              <span class="absolute bottom-1.5 left-2 font-mono text-[9px] text-[#A8A8A0]/60 tracking-wider">GC / DOC INTELLIGENCE</span>
+              <span class="absolute bottom-1.5 left-2 font-mono text-[9px] text-[#ABA597]/60 tracking-wider">GC / DOC INTELLIGENCE</span>
             </div>
           </div>
 
           <!-- Conteúdo Central: Título, Subtítulo, Descrição e Tags -->
           <div class="lg:col-span-6 space-y-3">
             <div>
-              <h3 class="font-sans font-bold text-xl sm:text-2xl text-[#ECE6DB] tracking-tight">
+              <h3 class="font-sans font-bold text-xl sm:text-2xl text-[#EFE6D2] tracking-tight">
                 GRACON
               </h3>
-              <p class="font-sans text-xs sm:text-sm text-[#A8A8A0] font-medium mt-0.5">
+              <p class="font-sans text-xs sm:text-sm text-[#ABA597] font-medium mt-0.5">
                 NexusDoc — gestão inteligente de contratos
               </p>
             </div>
 
-            <p class="text-xs sm:text-sm text-[#A8A8A0] leading-relaxed">
+            <p class="text-xs sm:text-sm text-[#ABA597] leading-relaxed">
               MVP que recebe contratos em PDF, extrai informações estruturadas com IA e oferece busca semântica, versionamento, perfis de acesso por papel e alertas automáticos de vencimento. Projeto em equipe da faculdade.
             </p>
 
             <!-- Tags -->
             <div class="flex flex-wrap gap-2 pt-1">
-              <span class="px-3 py-1 rounded-full border border-[#ECE6DB]/15 text-xs font-mono text-[#ECE6DB]/90 bg-white/[0.02]">
+              <span class="px-3 py-1 rounded-full border border-[#EFE6D2]/15 text-xs font-mono text-[#EFE6D2]/90 bg-white/[0.02]">
                 Node.js
               </span>
-              <span class="px-3 py-1 rounded-full border border-[#ECE6DB]/15 text-xs font-mono text-[#ECE6DB]/90 bg-white/[0.02]">
+              <span class="px-3 py-1 rounded-full border border-[#EFE6D2]/15 text-xs font-mono text-[#EFE6D2]/90 bg-white/[0.02]">
                 TypeScript
               </span>
-              <span class="px-3 py-1 rounded-full border border-[#ECE6DB]/15 text-xs font-mono text-[#ECE6DB]/90 bg-white/[0.02]">
+              <span class="px-3 py-1 rounded-full border border-[#EFE6D2]/15 text-xs font-mono text-[#EFE6D2]/90 bg-white/[0.02]">
                 PostgreSQL
               </span>
-              <span class="px-3 py-1 rounded-full border border-[#ECE6DB]/15 text-xs font-mono text-[#ECE6DB]/90 bg-white/[0.02]">
+              <span class="px-3 py-1 rounded-full border border-[#EFE6D2]/15 text-xs font-mono text-[#EFE6D2]/90 bg-white/[0.02]">
                 pgvector
               </span>
-              <span class="px-3 py-1 rounded-full border border-[#ECE6DB]/15 text-xs font-mono text-[#ECE6DB]/90 bg-white/[0.02]">
+              <span class="px-3 py-1 rounded-full border border-[#EFE6D2]/15 text-xs font-mono text-[#EFE6D2]/90 bg-white/[0.02]">
                 Gemini
               </span>
             </div>
@@ -1134,19 +1237,19 @@
 
           <!-- Links: Demo, Código e Estudo à Direita -->
           <div class="lg:col-span-2 flex flex-row flex-wrap lg:flex-col items-start lg:items-end gap-x-6 gap-y-3">
-            <a href="https://nexus-doc-web-ten.vercel.app" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-mono font-medium tracking-wider text-[#ECE6DB] hover:text-[#B82E28] transition-all group/btn">
+            <a href="https://nexus-doc-web-ten.vercel.app" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-mono font-medium tracking-wider text-[#EFE6D2] hover:text-[var(--accent)] transition-all group/btn">
               <span>VER ONLINE</span>
-              <span class="group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5 transition-transform text-[#B82E28]">↗</span>
+              <span class="group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5 transition-transform text-[var(--accent)]">↗</span>
             </a>
-            <a href="https://github.com/Bernardoliveira88/Gracon-api" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-mono font-medium tracking-wider text-[#A8A8A0] hover:text-[#B82E28] transition-all">
+            <a href="https://github.com/Bernardoliveira88/Gracon-api" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-mono font-medium tracking-wider text-[#ABA597] hover:text-[var(--accent)] transition-all">
               <span>CÓDIGO</span>
             </a>
             <button
               onclick="openProjectModal('gracon')"
-              class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-mono font-medium tracking-wider text-[#ECE6DB] hover:text-[#B82E28] transition-all group/btn focus:outline-none"
+              class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-mono font-medium tracking-wider text-[#EFE6D2] hover:text-[var(--accent)] transition-all group/btn focus:outline-none"
             >
               <span>VER ESTUDO</span>
-              <span class="group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5 transition-transform text-[#B82E28]">↗</span>
+              <span class="group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5 transition-transform text-[var(--accent)]">↗</span>
             </button>
           </div>
 
@@ -1159,63 +1262,63 @@
 
           <!-- Número em Vermelho -->
           <div class="lg:col-span-1">
-            <span class="font-mono font-bold text-lg sm:text-xl text-[#B82E28]">
+            <span class="font-mono font-bold text-lg sm:text-xl text-[var(--accent)]">
               06
             </span>
           </div>
 
           <!-- Thumbnail Minimalista Abstrato em SVG (Fatura -> Pagamento Conciliado) -->
           <div class="lg:col-span-3">
-            <div class="w-full h-32 sm:h-36 bg-[#141718] border border-[#ECE6DB]/10 relative overflow-hidden flex items-center justify-center p-3">
+            <div class="w-full h-32 sm:h-36 bg-[#141718] border border-[#EFE6D2]/10 relative overflow-hidden flex items-center justify-center p-3">
               <svg class="w-full h-full" viewBox="0 0 200 100" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <!-- Fatura -->
-                <rect x="28" y="22" width="44" height="56" stroke="#ECE6DB" stroke-opacity="0.35" stroke-width="1"/>
-                <line x1="36" y1="36" x2="64" y2="36" stroke="#ECE6DB" stroke-opacity="0.3" stroke-width="2"/>
-                <line x1="36" y1="48" x2="58" y2="48" stroke="#ECE6DB" stroke-opacity="0.2" stroke-width="2"/>
-                <line x1="36" y1="60" x2="62" y2="60" stroke="#ECE6DB" stroke-opacity="0.25" stroke-width="2"/>
+                <rect x="28" y="22" width="44" height="56" stroke="#EFE6D2" stroke-opacity="0.35" stroke-width="1"/>
+                <line x1="36" y1="36" x2="64" y2="36" stroke="#EFE6D2" stroke-opacity="0.3" stroke-width="2"/>
+                <line x1="36" y1="48" x2="58" y2="48" stroke="#EFE6D2" stroke-opacity="0.2" stroke-width="2"/>
+                <line x1="36" y1="60" x2="62" y2="60" stroke="#EFE6D2" stroke-opacity="0.25" stroke-width="2"/>
 
                 <!-- Fluxo de Pagamento -->
-                <line x1="82" y1="50" x2="128" y2="50" stroke="#ECE6DB" stroke-opacity="0.15" stroke-dasharray="3 4" stroke-width="1.5"/>
-                <path d="M122,44 L130,50 L122,56" stroke="#ECE6DB" stroke-opacity="0.4" stroke-width="1.5" fill="none"/>
+                <line x1="82" y1="50" x2="128" y2="50" stroke="#EFE6D2" stroke-opacity="0.15" stroke-dasharray="3 4" stroke-width="1.5"/>
+                <path d="M122,44 L130,50 L122,56" stroke="#EFE6D2" stroke-opacity="0.4" stroke-width="1.5" fill="none"/>
 
                 <!-- Moeda Conciliada em Vermelho -->
-                <circle cx="155" cy="50" r="18" stroke="#B82E28" stroke-width="3.5"/>
-                <path d="M147,50 L153,56 L164,44" stroke="#ECE6DB" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="155" cy="50" r="18" stroke="#D7262E" stroke-width="3.5"/>
+                <path d="M147,50 L153,56 L164,44" stroke="#EFE6D2" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>
-              <span class="absolute bottom-1.5 left-2 font-mono text-[9px] text-[#A8A8A0]/60 tracking-wider">SM / STABLECOIN RECON</span>
+              <span class="absolute bottom-1.5 left-2 font-mono text-[9px] text-[#ABA597]/60 tracking-wider">SM / STABLECOIN RECON</span>
             </div>
           </div>
 
           <!-- Conteúdo Central: Título, Badge, Descrição e Tags -->
           <div class="lg:col-span-6 space-y-3">
             <div class="flex flex-wrap items-center gap-3">
-              <h3 class="font-sans font-bold text-xl sm:text-2xl text-[#ECE6DB] tracking-tight">
+              <h3 class="font-sans font-bold text-xl sm:text-2xl text-[#EFE6D2] tracking-tight">
                 SEAMONEY
               </h3>
-              <span class="inline-block border border-[#B82E28] px-2.5 py-0.5 text-[10px] font-mono tracking-wider text-[#B82E28] uppercase font-semibold">
+              <span class="inline-block border border-[var(--accent)] px-2.5 py-0.5 text-[10px] font-mono tracking-wider text-[var(--accent)] uppercase font-semibold">
                 PROTÓTIPO · HACKATHON
               </span>
             </div>
 
-            <p class="text-xs sm:text-sm text-[#A8A8A0] leading-relaxed">
+            <p class="text-xs sm:text-sm text-[#ABA597] leading-relaxed">
               Protótipo para pequenos importadores brasileiros: gestão de faturas de fornecedores, estimativa de custos, pagamentos com stablecoins em testnet e conciliação automática. Projeto em equipe no Crypto World's Fair 2026, onde atuei na frente de negócios e mercado.
             </p>
 
             <!-- Tags -->
             <div class="flex flex-wrap gap-2 pt-1">
-              <span class="px-3 py-1 rounded-full border border-[#ECE6DB]/15 text-xs font-mono text-[#ECE6DB]/90 bg-white/[0.02]">
+              <span class="px-3 py-1 rounded-full border border-[#EFE6D2]/15 text-xs font-mono text-[#EFE6D2]/90 bg-white/[0.02]">
                 Next.js
               </span>
-              <span class="px-3 py-1 rounded-full border border-[#ECE6DB]/15 text-xs font-mono text-[#ECE6DB]/90 bg-white/[0.02]">
+              <span class="px-3 py-1 rounded-full border border-[#EFE6D2]/15 text-xs font-mono text-[#EFE6D2]/90 bg-white/[0.02]">
                 Java
               </span>
-              <span class="px-3 py-1 rounded-full border border-[#ECE6DB]/15 text-xs font-mono text-[#ECE6DB]/90 bg-white/[0.02]">
+              <span class="px-3 py-1 rounded-full border border-[#EFE6D2]/15 text-xs font-mono text-[#EFE6D2]/90 bg-white/[0.02]">
                 Python
               </span>
-              <span class="px-3 py-1 rounded-full border border-[#ECE6DB]/15 text-xs font-mono text-[#ECE6DB]/90 bg-white/[0.02]">
+              <span class="px-3 py-1 rounded-full border border-[#EFE6D2]/15 text-xs font-mono text-[#EFE6D2]/90 bg-white/[0.02]">
                 PostgreSQL
               </span>
-              <span class="px-3 py-1 rounded-full border border-[#ECE6DB]/15 text-xs font-mono text-[#ECE6DB]/90 bg-white/[0.02]">
+              <span class="px-3 py-1 rounded-full border border-[#EFE6D2]/15 text-xs font-mono text-[#EFE6D2]/90 bg-white/[0.02]">
                 Blockchain
               </span>
             </div>
@@ -1223,19 +1326,19 @@
 
           <!-- Links: Demo, Código e Estudo à Direita -->
           <div class="lg:col-span-2 flex flex-row flex-wrap lg:flex-col items-start lg:items-end gap-x-6 gap-y-3">
-            <a href="https://seamoney-bernardo.vercel.app/app" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-mono font-medium tracking-wider text-[#ECE6DB] hover:text-[#B82E28] transition-all group/btn">
+            <a href="https://seamoney-bernardo.vercel.app/app" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-mono font-medium tracking-wider text-[#EFE6D2] hover:text-[var(--accent)] transition-all group/btn">
               <span>VER ONLINE</span>
-              <span class="group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5 transition-transform text-[#B82E28]">↗</span>
+              <span class="group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5 transition-transform text-[var(--accent)]">↗</span>
             </a>
-            <a href="https://github.com/Bernardoliveira88/Seamoney" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-mono font-medium tracking-wider text-[#A8A8A0] hover:text-[#B82E28] transition-all">
+            <a href="https://github.com/Bernardoliveira88/Seamoney" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-mono font-medium tracking-wider text-[#ABA597] hover:text-[var(--accent)] transition-all">
               <span>CÓDIGO</span>
             </a>
             <button
               onclick="openProjectModal('seamoney')"
-              class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-mono font-medium tracking-wider text-[#ECE6DB] hover:text-[#B82E28] transition-all group/btn focus:outline-none"
+              class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-mono font-medium tracking-wider text-[#EFE6D2] hover:text-[var(--accent)] transition-all group/btn focus:outline-none"
             >
               <span>VER ESTUDO</span>
-              <span class="group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5 transition-transform text-[#B82E28]">↗</span>
+              <span class="group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5 transition-transform text-[var(--accent)]">↗</span>
             </button>
           </div>
 
@@ -1248,62 +1351,62 @@
 
           <!-- Número em Vermelho -->
           <div class="lg:col-span-1">
-            <span class="font-mono font-bold text-lg sm:text-xl text-[#B82E28]">
+            <span class="font-mono font-bold text-lg sm:text-xl text-[var(--accent)]">
               07
             </span>
           </div>
 
           <!-- Thumbnail Minimalista Abstrato em SVG (Portas Lógicas e LED) -->
           <div class="lg:col-span-3">
-            <div class="w-full h-32 sm:h-36 bg-[#141718] border border-[#ECE6DB]/10 relative overflow-hidden flex items-center justify-center p-3">
+            <div class="w-full h-32 sm:h-36 bg-[#141718] border border-[#EFE6D2]/10 relative overflow-hidden flex items-center justify-center p-3">
               <svg class="w-full h-full" viewBox="0 0 200 100" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <!-- Entradas (chave DIP) -->
-                <line x1="20" y1="32" x2="62" y2="32" stroke="#ECE6DB" stroke-opacity="0.3" stroke-width="1.5"/>
-                <line x1="20" y1="48" x2="62" y2="48" stroke="#ECE6DB" stroke-opacity="0.3" stroke-width="1.5"/>
-                <polyline points="20,70 102,70 102,60 110,60" stroke="#ECE6DB" stroke-opacity="0.3" stroke-width="1.5"/>
+                <line x1="20" y1="32" x2="62" y2="32" stroke="#EFE6D2" stroke-opacity="0.3" stroke-width="1.5"/>
+                <line x1="20" y1="48" x2="62" y2="48" stroke="#EFE6D2" stroke-opacity="0.3" stroke-width="1.5"/>
+                <polyline points="20,70 102,70 102,60 110,60" stroke="#EFE6D2" stroke-opacity="0.3" stroke-width="1.5"/>
 
                 <!-- Porta AND -->
-                <path d="M62,26 L76,26 A14,14 0 0 1 76,54 L62,54 Z" stroke="#ECE6DB" stroke-opacity="0.6" stroke-width="1.5"/>
-                <polyline points="90,40 102,40 102,48 110,48" stroke="#ECE6DB" stroke-opacity="0.3" stroke-width="1.5"/>
+                <path d="M62,26 L76,26 A14,14 0 0 1 76,54 L62,54 Z" stroke="#EFE6D2" stroke-opacity="0.6" stroke-width="1.5"/>
+                <polyline points="90,40 102,40 102,48 110,48" stroke="#EFE6D2" stroke-opacity="0.3" stroke-width="1.5"/>
 
                 <!-- Porta OR -->
-                <path d="M106,42 Q116,54 106,66 Q130,66 142,54 Q130,42 106,42 Z" stroke="#ECE6DB" stroke-opacity="0.6" stroke-width="1.5"/>
-                <line x1="142" y1="54" x2="164" y2="54" stroke="#ECE6DB" stroke-opacity="0.3" stroke-width="1.5"/>
+                <path d="M106,42 Q116,54 106,66 Q130,66 142,54 Q130,42 106,42 Z" stroke="#EFE6D2" stroke-opacity="0.6" stroke-width="1.5"/>
+                <line x1="142" y1="54" x2="164" y2="54" stroke="#EFE6D2" stroke-opacity="0.3" stroke-width="1.5"/>
 
                 <!-- Pontos de Entrada e LED de Resultado em Vermelho -->
-                <circle cx="20" cy="32" r="2.5" fill="#ECE6DB"/>
-                <circle cx="20" cy="48" r="2.5" fill="#ECE6DB"/>
-                <circle cx="20" cy="70" r="2.5" fill="#ECE6DB"/>
-                <circle cx="174" cy="54" r="8" fill="#B82E28"/>
+                <circle cx="20" cy="32" r="2.5" fill="#EFE6D2"/>
+                <circle cx="20" cy="48" r="2.5" fill="#EFE6D2"/>
+                <circle cx="20" cy="70" r="2.5" fill="#EFE6D2"/>
+                <circle cx="174" cy="54" r="8" fill="#D7262E"/>
               </svg>
-              <span class="absolute bottom-1.5 left-2 font-mono text-[9px] text-[#A8A8A0]/60 tracking-wider">SV / DIGITAL LOGIC</span>
+              <span class="absolute bottom-1.5 left-2 font-mono text-[9px] text-[#ABA597]/60 tracking-wider">SV / DIGITAL LOGIC</span>
             </div>
           </div>
 
           <!-- Conteúdo Central: Título, Badge, Descrição e Tags -->
           <div class="lg:col-span-6 space-y-3">
             <div class="flex flex-wrap items-center gap-3">
-              <h3 class="font-sans font-bold text-xl sm:text-2xl text-[#ECE6DB] tracking-tight">
+              <h3 class="font-sans font-bold text-xl sm:text-2xl text-[#EFE6D2] tracking-tight">
                 SISTEMA DE VOTAÇÃO
               </h3>
-              <span class="inline-block border border-[#B82E28] px-2.5 py-0.5 text-[10px] font-mono tracking-wider text-[#B82E28] uppercase font-semibold">
+              <span class="inline-block border border-[var(--accent)] px-2.5 py-0.5 text-[10px] font-mono tracking-wider text-[var(--accent)] uppercase font-semibold">
                 ACADÊMICO · HARDWARE
               </span>
             </div>
 
-            <p class="text-xs sm:text-sm text-[#A8A8A0] leading-relaxed">
+            <p class="text-xs sm:text-sm text-[#ABA597] leading-relaxed">
               Protótipo de circuito digital em protoboard: sistema de votação com chave DIP, portas lógicas AND e OR (CIs 74HC08 e 74HC32) e LED de resultado, incluindo o diagnóstico e a correção de curtos-circuitos na ligação dos CIs.
             </p>
 
             <!-- Tags -->
             <div class="flex flex-wrap gap-2 pt-1">
-              <span class="px-3 py-1 rounded-full border border-[#ECE6DB]/15 text-xs font-mono text-[#ECE6DB]/90 bg-white/[0.02]">
+              <span class="px-3 py-1 rounded-full border border-[#EFE6D2]/15 text-xs font-mono text-[#EFE6D2]/90 bg-white/[0.02]">
                 Lógica digital
               </span>
-              <span class="px-3 py-1 rounded-full border border-[#ECE6DB]/15 text-xs font-mono text-[#ECE6DB]/90 bg-white/[0.02]">
+              <span class="px-3 py-1 rounded-full border border-[#EFE6D2]/15 text-xs font-mono text-[#EFE6D2]/90 bg-white/[0.02]">
                 CIs 74HC
               </span>
-              <span class="px-3 py-1 rounded-full border border-[#ECE6DB]/15 text-xs font-mono text-[#ECE6DB]/90 bg-white/[0.02]">
+              <span class="px-3 py-1 rounded-full border border-[#EFE6D2]/15 text-xs font-mono text-[#EFE6D2]/90 bg-white/[0.02]">
                 Tinkercad
               </span>
             </div>
@@ -1313,10 +1416,10 @@
           <div class="lg:col-span-2 flex flex-row flex-wrap lg:flex-col items-start lg:items-end gap-x-6 gap-y-3">
             <button
               onclick="openProjectModal('votacao')"
-              class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-mono font-medium tracking-wider text-[#ECE6DB] hover:text-[#B82E28] transition-all group/btn focus:outline-none"
+              class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-mono font-medium tracking-wider text-[#EFE6D2] hover:text-[var(--accent)] transition-all group/btn focus:outline-none"
             >
               <span>VER ESTUDO</span>
-              <span class="group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5 transition-transform text-[#B82E28]">↗</span>
+              <span class="group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5 transition-transform text-[var(--accent)]">↗</span>
             </button>
           </div>
 
@@ -1336,24 +1439,24 @@
         
         <!-- Esquerda: Informações e Filosofia -->
         <div class="lg:col-span-6 space-y-6">
-          <p class="font-mono text-xs font-semibold tracking-super-wide text-[#B82E28] uppercase">
+          <p class="font-mono text-xs font-semibold tracking-super-wide text-[var(--accent)] uppercase">
             03 / CONTATO
           </p>
 
-          <h2 class="font-sans text-4xl sm:text-5xl font-extrabold tracking-tight text-[#ECE6DB] leading-tight">
+          <h2 class="font-sans text-4xl sm:text-5xl font-extrabold tracking-tight text-[#EFE6D2] leading-tight">
             Vamos conversar e construir juntos.
           </h2>
 
-          <p class="text-sm sm:text-base text-[#A8A8A0] leading-relaxed">
+          <p class="text-sm sm:text-base text-[#ABA597] leading-relaxed">
             Seja para oportunidades em suporte de TI, desenvolvimento ou cibersegurança, colaboração em projetos e hackathons, ou para trocar ideias sobre tecnologia, estou sempre disponível.
           </p>
 
           <!-- Bloco com barra vertical vermelha -->
-          <div class="border-l-2 border-[#B82E28] pl-4 py-1 space-y-1">
-            <p class="text-xs font-mono text-[#ECE6DB] font-semibold uppercase">
+          <div class="border-l-2 border-[var(--accent)] pl-4 py-1 space-y-1">
+            <p class="text-xs font-mono text-[#EFE6D2] font-semibold uppercase">
               RESPOSTA RÁPIDA
             </p>
-            <p class="text-xs text-[#A8A8A0]">
+            <p class="text-xs text-[#ABA597]">
               Normalmente respondo e-mails e mensagens no LinkedIn no mesmo dia útil.
             </p>
           </div>
@@ -1364,7 +1467,7 @@
               <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#4CAF50] opacity-75"></span>
               <span class="relative inline-flex rounded-full h-3 w-3 bg-[#4CAF50]"></span>
             </span>
-            <span class="text-xs font-mono text-[#ECE6DB]">
+            <span class="text-xs font-mono text-[#EFE6D2]">
               Disponível para estágios e vagas júnior em suporte de TI, desenvolvimento e cibersegurança.
             </span>
           </div>
@@ -1374,81 +1477,81 @@
         <div class="lg:col-span-6 space-y-4">
           
           <!-- E-mail -->
-          <a href="mailto:bernadoxd@gmail.com" class="flex items-center justify-between p-5 border border-[#ECE6DB]/10 bg-white/[0.015] hover:border-[#B82E28] hover:bg-white/[0.03] transition-all group">
+          <a href="mailto:bernadoxd@gmail.com" class="flex items-center justify-between p-5 border border-[#EFE6D2]/10 bg-white/[0.015] hover:border-[var(--accent)] hover:bg-white/[0.03] transition-all group">
             <div class="flex items-center gap-4">
-              <div class="w-10 h-10 bg-[#B82E28]/10 text-[#B82E28] flex items-center justify-center font-mono text-sm font-bold border border-[#B82E28]/20 group-hover:bg-[#B82E28] group-hover:text-[#ECE6DB] transition-colors">
+              <div class="w-10 h-10 bg-[var(--accent-soft)] text-[var(--accent)] flex items-center justify-center font-mono text-sm font-bold border border-[var(--accent-line)] group-hover:bg-[var(--accent-bg)] group-hover:text-[var(--on-accent)] transition-colors">
                 @
               </div>
               <div>
-                <span class="block font-mono text-[10px] tracking-widest text-[#A8A8A0] uppercase">
+                <span class="block font-mono text-[10px] tracking-widest text-[#ABA597] uppercase">
                   E-MAIL DIRETO
                 </span>
-                <span class="font-sans font-bold text-sm sm:text-base text-[#ECE6DB]">
+                <span class="font-sans font-bold text-sm sm:text-base text-[#EFE6D2]">
                   bernadoxd@gmail.com
                 </span>
               </div>
             </div>
-            <span class="font-mono text-xs text-[#A8A8A0] group-hover:text-[#B82E28] group-hover:translate-x-1 transition-all">
+            <span class="font-mono text-xs text-[#ABA597] group-hover:text-[var(--accent)] group-hover:translate-x-1 transition-all">
               ENVIAR ↗
             </span>
           </a>
 
           <!-- LinkedIn -->
-          <a href="https://www.linkedin.com/in/bernardoliveira88/" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-5 border border-[#ECE6DB]/10 bg-white/[0.015] hover:border-[#B82E28] hover:bg-white/[0.03] transition-all group">
+          <a href="https://www.linkedin.com/in/bernardoliveira88/" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-5 border border-[#EFE6D2]/10 bg-white/[0.015] hover:border-[var(--accent)] hover:bg-white/[0.03] transition-all group">
             <div class="flex items-center gap-4">
-              <div class="w-10 h-10 bg-[#B82E28]/10 text-[#B82E28] flex items-center justify-center font-mono text-sm font-bold border border-[#B82E28]/20 group-hover:bg-[#B82E28] group-hover:text-[#ECE6DB] transition-colors">
+              <div class="w-10 h-10 bg-[var(--accent-soft)] text-[var(--accent)] flex items-center justify-center font-mono text-sm font-bold border border-[var(--accent-line)] group-hover:bg-[var(--accent-bg)] group-hover:text-[var(--on-accent)] transition-colors">
                 in
               </div>
               <div>
-                <span class="block font-mono text-[10px] tracking-widest text-[#A8A8A0] uppercase">
+                <span class="block font-mono text-[10px] tracking-widest text-[#ABA597] uppercase">
                   LINKEDIN
                 </span>
-                <span class="font-sans font-bold text-sm sm:text-base text-[#ECE6DB]">
+                <span class="font-sans font-bold text-sm sm:text-base text-[#EFE6D2]">
                   linkedin.com/in/bernardoliveira88
                 </span>
               </div>
             </div>
-            <span class="font-mono text-xs text-[#A8A8A0] group-hover:text-[#B82E28] group-hover:translate-x-1 transition-all">
+            <span class="font-mono text-xs text-[#ABA597] group-hover:text-[var(--accent)] group-hover:translate-x-1 transition-all">
               CONECTAR ↗
             </span>
           </a>
 
           <!-- GitHub -->
-          <a href="https://github.com/Bernardoliveira88" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-5 border border-[#ECE6DB]/10 bg-white/[0.015] hover:border-[#B82E28] hover:bg-white/[0.03] transition-all group">
+          <a href="https://github.com/Bernardoliveira88" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-5 border border-[#EFE6D2]/10 bg-white/[0.015] hover:border-[var(--accent)] hover:bg-white/[0.03] transition-all group">
             <div class="flex items-center gap-4">
-              <div class="w-10 h-10 bg-[#B82E28]/10 text-[#B82E28] flex items-center justify-center font-mono text-sm font-bold border border-[#B82E28]/20 group-hover:bg-[#B82E28] group-hover:text-[#ECE6DB] transition-colors">
+              <div class="w-10 h-10 bg-[var(--accent-soft)] text-[var(--accent)] flex items-center justify-center font-mono text-sm font-bold border border-[var(--accent-line)] group-hover:bg-[var(--accent-bg)] group-hover:text-[var(--on-accent)] transition-colors">
                 GH
               </div>
               <div>
-                <span class="block font-mono text-[10px] tracking-widest text-[#A8A8A0] uppercase">
+                <span class="block font-mono text-[10px] tracking-widest text-[#ABA597] uppercase">
                   GITHUB
                 </span>
-                <span class="font-sans font-bold text-sm sm:text-base text-[#ECE6DB]">
+                <span class="font-sans font-bold text-sm sm:text-base text-[#EFE6D2]">
                   github.com/Bernardoliveira88
                 </span>
               </div>
             </div>
-            <span class="font-mono text-xs text-[#A8A8A0] group-hover:text-[#B82E28] group-hover:translate-x-1 transition-all">
+            <span class="font-mono text-xs text-[#ABA597] group-hover:text-[var(--accent)] group-hover:translate-x-1 transition-all">
               EXPLORAR ↗
             </span>
           </a>
 
           <!-- Currículo PDF -->
-          <a href="assets/Curriculo_Bernardo_Oliveira.pdf" download class="flex items-center justify-between p-5 border border-[#ECE6DB]/10 bg-white/[0.015] hover:border-[#B82E28] hover:bg-white/[0.03] transition-all group">
+          <a href="assets/Curriculo_Bernardo_Oliveira.pdf" download class="flex items-center justify-between p-5 border border-[#EFE6D2]/10 bg-white/[0.015] hover:border-[var(--accent)] hover:bg-white/[0.03] transition-all group">
             <div class="flex items-center gap-4">
-              <div class="w-10 h-10 bg-[#B82E28]/10 text-[#B82E28] flex items-center justify-center font-mono text-sm font-bold border border-[#B82E28]/20 group-hover:bg-[#B82E28] group-hover:text-[#ECE6DB] transition-colors">
+              <div class="w-10 h-10 bg-[var(--accent-soft)] text-[var(--accent)] flex items-center justify-center font-mono text-sm font-bold border border-[var(--accent-line)] group-hover:bg-[var(--accent-bg)] group-hover:text-[var(--on-accent)] transition-colors">
                 PDF
               </div>
               <div>
-                <span class="block font-mono text-[10px] tracking-widest text-[#A8A8A0] uppercase">
+                <span class="block font-mono text-[10px] tracking-widest text-[#ABA597] uppercase">
                   CURRÍCULO EM PDF (PT)
                 </span>
-                <span class="font-sans font-bold text-sm sm:text-base text-[#ECE6DB]">
+                <span class="font-sans font-bold text-sm sm:text-base text-[#EFE6D2]">
                   Curriculo_Bernardo_Oliveira.pdf
                 </span>
               </div>
             </div>
-            <span class="font-mono text-xs text-[#A8A8A0] group-hover:text-[#B82E28] group-hover:translate-y-0.5 transition-all">
+            <span class="font-mono text-xs text-[#ABA597] group-hover:text-[var(--accent)] group-hover:translate-y-0.5 transition-all">
               BAIXAR ↓
             </span>
           </a>
@@ -1465,26 +1568,26 @@
   <!-- ========================================== -->
   <!-- MODAL / DIALOG DETALHES DO ESTUDO          -->
   <!-- ========================================== -->
-  <dialog id="projectModal" class="bg-[#0F1112] text-[#ECE6DB] border border-[#ECE6DB]/20 max-w-2xl w-[92vw] p-0 shadow-2xl focus:outline-none">
+  <dialog id="projectModal" class="bg-[#0B0B0C] text-[#EFE6D2] border border-[#EFE6D2]/20 max-w-2xl w-[92vw] p-0 shadow-2xl focus:outline-none">
     <div class="p-6 sm:p-8 space-y-6">
       
       <!-- Cabeçalho do Modal -->
-      <div class="flex items-center justify-between border-b border-[#ECE6DB]/10 pb-4">
+      <div class="flex items-center justify-between border-b border-[#EFE6D2]/10 pb-4">
         <div>
-          <span id="modalCategory" class="font-mono text-[10px] tracking-super-wide text-[#B82E28] uppercase font-bold">
+          <span id="modalCategory" class="font-mono text-[10px] tracking-super-wide text-[var(--accent)] uppercase font-bold">
             ESTUDO DE CASO
           </span>
-          <h3 id="modalTitle" class="font-sans font-bold text-2xl sm:text-3xl text-[#ECE6DB]">
+          <h3 id="modalTitle" class="font-sans font-bold text-2xl sm:text-3xl text-[#EFE6D2]">
             Título do Projeto
           </h3>
         </div>
-        <button onclick="closeProjectModal()" class="text-[#A8A8A0] hover:text-[#ECE6DB] p-2 font-mono text-lg focus:outline-none" aria-label="Fechar modal">
+        <button onclick="closeProjectModal()" class="text-[#ABA597] hover:text-[#EFE6D2] p-2 font-mono text-lg focus:outline-none" aria-label="Fechar modal">
           ✕
         </button>
       </div>
 
       <!-- Resumo Principal -->
-      <p id="modalSummary" class="text-sm sm:text-base text-[#A8A8A0] leading-relaxed">
+      <p id="modalSummary" class="text-sm sm:text-base text-[#ABA597] leading-relaxed">
         Resumo da solução e problema abordado.
       </p>
 
@@ -1494,8 +1597,8 @@
       </div>
 
       <!-- Stack de Tecnologias -->
-      <div class="pt-4 border-t border-[#ECE6DB]/10">
-        <span class="block font-mono text-[10px] tracking-widest text-[#B82E28] uppercase mb-2">
+      <div class="pt-4 border-t border-[#EFE6D2]/10">
+        <span class="block font-mono text-[10px] tracking-widest text-[var(--accent)] uppercase mb-2">
           TECNOLOGIAS & FERRAMENTAS
         </span>
         <div id="modalStack" class="flex flex-wrap gap-2">
@@ -1509,11 +1612,11 @@
       </div>
 
       <!-- Rodapé do Modal -->
-      <div class="pt-4 border-t border-[#ECE6DB]/10 flex justify-between items-center text-xs font-mono text-[#A8A8A0]">
-        <span id="modalNote" class="text-[11px] text-[#A8A8A0]/70">
+      <div class="pt-4 border-t border-[#EFE6D2]/10 flex justify-between items-center text-xs font-mono text-[#ABA597]">
+        <span id="modalNote" class="text-[11px] text-[#ABA597]/70">
           Baseado no currículo e documentação técnica do projeto.
         </span>
-        <button onclick="closeProjectModal()" class="px-4 py-2 bg-[#B82E28] text-[#ECE6DB] font-semibold text-xs tracking-wider uppercase hover:bg-[#cf352e] transition-colors">
+        <button onclick="closeProjectModal()" class="px-4 py-2 bg-[var(--accent-bg)] text-[var(--on-accent)] font-semibold text-xs tracking-wider uppercase hover:brightness-110 transition-colors">
           FECHAR
         </button>
       </div>
@@ -1525,20 +1628,20 @@
   <!-- ========================================== -->
   <!-- 2. FOOTER DE SEÇÃO (CONSISTENTE & DINÂMICO)-->
   <!-- ========================================== -->
-  <footer class="border-t border-[#ECE6DB]/10 bg-[#0F1112]">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 h-14 sm:h-16 flex items-center justify-between font-mono text-[10px] sm:text-xs text-[#A8A8A0] tracking-wider">
+  <footer class="border-t border-[#EFE6D2]/10 bg-[#0B0B0C]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 h-14 sm:h-16 flex items-center justify-between font-mono text-[10px] sm:text-xs text-[#ABA597] tracking-wider">
       
       <!-- Esquerda Dinâmica baseada na aba ativa -->
       <div class="flex items-center gap-2">
-        <span class="w-1.5 h-1.5 bg-[#B82E28]"></span>
+        <span class="w-1.5 h-1.5 bg-[var(--accent-bg)]"></span>
         <span id="footerBreadcrumb" class="uppercase">
-          DIREÇÃO VISUAL / INÍCIO
+          SESSÃO 01 / INÍCIO
         </span>
       </div>
 
       <!-- Direita: Assinatura e Ano -->
       <div>
-        <span class="text-[#ECE6DB] font-semibold">BO / 2026</span>
+        <span class="text-[#EFE6D2] font-semibold">ATÉ A PRÓXIMA SESSÃO · BO / 2026</span>
       </div>
 
     </div>
@@ -1741,16 +1844,19 @@
 
     // Mapeamento dos breadcrumbs do footer por aba
     const footerLabels = {
-      inicio: 'DIREÇÃO VISUAL / INÍCIO',
-      sobre: 'DIREÇÃO VISUAL / SOBRE & HABILIDADES',
-      projetos: 'PORTFÓLIO EM EVOLUÇÃO / DESCRIÇÕES BASEADAS NO CURRÍCULO E NAS INFORMAÇÕES DISPONÍVEIS',
-      contato: 'DIREÇÃO VISUAL / CONTATO'
+      inicio: 'SESSÃO 01 / INÍCIO',
+      sobre: 'SESSÃO 02 / SOBRE & HABILIDADES',
+      projetos: 'SESSÃO 03 / PROJETOS',
+      contato: 'SESSÃO 04 / CONTATO'
     };
 
     // Alternância de Abas com Suporte a URL Hash e Histórico
     function switchTab(tabId) {
       const validTabs = ['inicio', 'sobre', 'projetos', 'contato'];
       if (!validTabs.includes(tabId)) tabId = 'inicio';
+      const changed = document.body.dataset.tab && document.body.dataset.tab !== tabId;
+      document.body.dataset.tab = tabId;
+      if (changed) showTitleCard(tabId);
 
       // 1. Alterna seções
       validTabs.forEach(id => {
@@ -1776,11 +1882,11 @@
       document.querySelectorAll('[data-tab-mobile]').forEach(link => {
         const isCurrent = link.getAttribute('data-tab-mobile') === tabId;
         if (isCurrent) {
-          link.classList.add('text-[#ECE6DB]', 'border-[#B82E28]');
-          link.classList.remove('text-[#A8A8A0]', 'border-transparent');
+          link.classList.add('text-[#EFE6D2]', 'border-[var(--accent)]');
+          link.classList.remove('text-[#ABA597]', 'border-transparent');
         } else {
-          link.classList.remove('text-[#ECE6DB]', 'border-[#B82E28]');
-          link.classList.add('text-[#A8A8A0]', 'border-transparent');
+          link.classList.remove('text-[#EFE6D2]', 'border-[var(--accent)]');
+          link.classList.add('text-[#ABA597]', 'border-transparent');
         }
       });
 
@@ -1797,6 +1903,25 @@
 
       // 6. Rola suavemente para o topo se estiver distante
       window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Cartão de título rápido, no estilo das vinhetas de intervalo
+    const sessionNames = {
+      inicio: ['SESSÃO 01', 'INÍCIO'],
+      sobre: ['SESSÃO 02', 'SOBRE'],
+      projetos: ['SESSÃO 03', 'PROJETOS'],
+      contato: ['SESSÃO 04', 'CONTATO']
+    };
+    let titleCardTimer;
+    function showTitleCard(tabId) {
+      const card = document.getElementById('titleCard');
+      if (!card || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const [small, big] = sessionNames[tabId];
+      document.getElementById('tcSmall').textContent = small;
+      document.getElementById('tcBig').textContent = big;
+      clearTimeout(titleCardTimer);
+      card.classList.add('is-on');
+      titleCardTimer = setTimeout(() => card.classList.remove('is-on'), 560);
     }
 
     // Abre a aba Sobre já posicionada no destaque da Arena Universitária
@@ -1845,8 +1970,8 @@
       detailsContainer.innerHTML = '';
       proj.details.forEach(item => {
         const div = document.createElement('div');
-        div.className = 'border-l-2 border-[#B82E28]/60 pl-3 py-1';
-        div.innerHTML = `<strong class="text-[#ECE6DB] font-semibold block text-xs uppercase tracking-wider mb-1">${item.title}</strong><p class="text-[#A8A8A0] leading-relaxed">${item.text}</p>`;
+        div.className = 'border-l-2 border-[var(--accent)] pl-3 py-1';
+        div.innerHTML = `<strong class="text-[#EFE6D2] font-semibold block text-xs uppercase tracking-wider mb-1">${item.title}</strong><p class="text-[#ABA597] leading-relaxed">${item.text}</p>`;
         detailsContainer.appendChild(div);
       });
 
@@ -1855,7 +1980,7 @@
       stackContainer.innerHTML = '';
       proj.stack.forEach(tech => {
         const badge = document.createElement('span');
-        badge.className = 'px-2.5 py-1 text-xs font-mono border border-[#ECE6DB]/15 bg-white/[0.03] text-[#ECE6DB]';
+        badge.className = 'px-2.5 py-1 text-xs font-mono border border-[#EFE6D2]/15 bg-white/[0.03] text-[#EFE6D2]';
         badge.textContent = tech;
         stackContainer.appendChild(badge);
       });
@@ -1868,8 +1993,8 @@
         a.href = link.href;
         a.target = '_blank';
         a.rel = 'noopener noreferrer';
-        a.className = 'inline-flex items-center gap-1.5 text-xs font-mono font-medium tracking-wider uppercase text-[#ECE6DB] hover:text-[#B82E28] transition-colors';
-        a.innerHTML = `<span></span><span class="text-[#B82E28]">↗</span>`;
+        a.className = 'inline-flex items-center gap-1.5 text-xs font-mono font-medium tracking-wider uppercase text-[#EFE6D2] hover:text-[var(--accent)] transition-colors';
+        a.innerHTML = `<span></span><span class="text-[var(--accent)]">↗</span>`;
         a.firstChild.textContent = link.label;
         linksContainer.appendChild(a);
       });
